@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Clara Studio</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="app">
+  <!-- tela de abertura, como a do MiguelAngelus e do Cast (aqui em roxo) -->
+  <div id="splash" class="splash">
+    <div class="splash-cartao">
+      <div class="splash-curva"></div>
+      <div class="splash-marca">
+        <img src="img/icone.svg" alt="">
+        <div class="splash-nome"><b>Clara</b> <span class="splash-studio">Studio</span></div>
+        <div class="splash-sub">Vídeos e animações da Pascom</div>
+        <div class="splash-serie">da série MiguelAngelus</div>
+      </div>
+      <div class="splash-info">
+        <div class="splash-gratis"><b>Gratuito · programa livre</b></div>
+        <div id="splashVersao">&nbsp;</div>
+        <div>© 2026</div>
+        <div><b>PASCOM</b></div>
+        <div><b>São José Operário Ilha</b></div>
+      </div>
+      <div class="splash-status"><span class="splash-pontos"><i></i><i></i><i></i></span><span>Preparando o estúdio…</span></div>
+    </div>
+  </div>
+
+  <!-- Sobre: abre no logotipo ou no nome do programa -->
+  <dialog id="dlgSobre" class="sobre">
+    <form method="dialog">
+      <div class="sobre-topo"><img src="img/icone.svg" alt=""><div><div class="sobre-nome"><span class="dourado">Clara</span> <span class="studio">Studio</span></div>
+        <div class="dica">Vídeos e animações da Pascom · da série MiguelAngelus · <span id="sobreVersao"></span> <button type="button" id="btnBuscarVersao" title="Procurar agora se saiu uma versão nova do Clara Studio">⬆ Buscar atualização</button></div></div></div>
+      <p>O <b>Clara Studio</b> é o programa de vídeos da Pascom da <b>Paróquia São José Operário</b>: cortes para Reels, Shorts e
+        Status a partir de qualquer vídeo e, em breve, animações com os nossos bonequinhos, em 2D e em 3D.</p>
+      <p>O nome é uma homenagem à <b>Ana Clara</b>, coroinha da paróquia e especialista em vídeos para as redes sociais,
+        com várias contribuições no programa. A anjinha do ícone, de cabelo cacheado, alva de coroinha
+        e claquete na mão, é ela em desenho — para lembrar que servir no altar e contar a fé em vídeo são maneiras de anunciar o Evangelho, e que
+        os jovens têm lugar nos dois.</p>
+      <p class="dica"><b>Clara</b>, de quem ilumina e deixa as coisas claras; <b>Studio</b>, de onde os vídeos nascem. É o quinto programa
+        da série, ao lado do <b>MiguelAngelus</b>, da <b>Secretaria</b>, do <b>Cast</b> e da <b>Mesa</b>.</p>
+      <div class="creditos">
+        <div class="credito"><img class="foto" src="img/foto-ana-clara.webp" alt="Ana Clara">
+          <div><span class="dica">Especialista em vídeos para redes sociais · inspirou o nome e o ícone</span><b>Ana Clara</b></div></div>
+        <div class="credito"><img class="foto" src="img/foto-marcio.webp" alt="Marcio">
+          <div><span class="dica">Idealizou e desenvolveu o Clara Studio</span><b>Marcio Aurelio Rios Martins</b></div></div>
+      </div>
+      <div class="sobre-brasoes">
+        <figure><img src="img/brasao-paroquia.webp" alt="Brasão da Paróquia São José Operário"><figcaption>Paróquia São José Operário (RJ)</figcaption></figure>
+        <figure><img src="img/brasao-pascom.webp" alt="Pascom"><figcaption>Pascom São José Operário</figcaption></figure>
+      </div>
+      <div class="sobre-redes">
+        <button type="button" data-link="https://pascom-sjo.github.io/">🌐 pascom-sjo.github.io</button>
+        <button type="button" data-link="https://www.youtube.com/@SaoJos%C3%A9Oper%C3%A1rioIlha">▶ São José Operário Ilha</button>
+        <button type="button" data-link="mailto:contato.miguelangelus@gmail.com">✉ contato.miguelangelus@gmail.com</button>
+      </div>
+      <p class="dica" style="text-align:center;margin:6px 0 0">Programa livre (licença MIT), feito para as paróquias.</p>
+      <div class="linha" style="justify-content:flex-end;margin-top:10px"><button class="prim" value="ok">OK</button></div>
+    </form>
+  </dialog>
+
+  <header class="topo">
+    <div class="marca" title="Sobre o Clara Studio" role="button" tabindex="0">
+      <img src="img/icone.svg" alt="" class="logo-mini">
+      <span class="nome"><span class="dourado">Clara</span><span class="studio">Studio</span></span>
+      <small id="versao"></small>
+    </div>
+    <nav aria-label="Abas">
+      <button class="navb sel" data-aba="imagens" title="Artes estilo Canva: posts, stories, cartazes e capas, com fotos, textos e formas">🖼 Imagens</button>
+      <button class="navb" data-aba="edicao" title="Editor de vídeo em camadas: mídias, timeline, cortes, posição, giro, recorte e som">🎞 Edição</button>
+      <button class="navb" data-aba="cortes" title="Cortes para Reels, Shorts e Status a partir de qualquer vídeo">✂ Cortes</button>
+      <button class="navb" data-grupo="animacao" title="Bonequinhos, cenários e os vídeos animados (3-D)">🎬 Animação</button>
+      <span class="subnav" id="subAnimacao" hidden>
+        <button class="navb sub" data-aba="personagens" data-de="animacao" title="Os bonequinhos: desenho (folhas) e voz">🧸 Bonequinhos</button>
+        <button class="navb sub" data-aba="cenarios" data-de="animacao" title="Os lugares onde os bonequinhos ficam: carregar, ligar e desligar">🏞 Cenários</button>
+        <button class="navb sub" data-aba="bonequinhos" data-de="animacao" title="Vídeo 3-D: os bonequinhos falando no cenário">🧊 3-D</button>
+        <label class="dica" title="Coleção de bonequinhos: escolhida uma, os Bonequinhos e o 3-D só mostram os dela (um personagem pode estar em várias)" style="margin-left:10px">📚 <select id="colecaoSel"><option value="">Todos os bonequinhos</option></select></label>
+        
+      </span>
+    </nav>
+    <span class="dir">
+      <button id="btnComponentes" class="peq" title="O que o Clara Studio baixa só quando você quiser: FFmpeg, detector de rostos, Python, o Miguel e os cenários">📦 Componentes</button>
+      <button id="btnPastaTrabalho" class="peq" title="Abre a pasta onde ficam os vídeos preparados e os cortes">📁 Pasta do Studio</button>
+      <button id="btnBrasao" class="peq" title="Imagem que vai no canto dos cortes (de preferência PNG com fundo transparente)">🛡 Brasão…</button>
+      <button id="btnIA" class="peq" title="Conector de IA: deixa uma IA (o Claude, por exemplo) editar na aba 🎞 Edição">🤖 IA</button>
+    </span>
+    <dialog id="dlgIA" class="dlg-ia">
+      <h3 style="margin-top:0">🤖 Assistente de IA na Edição</h3>
+      <p class="dica">Com isto ligado, uma IA no seu computador (o app <b>Claude</b>, ou outra que use o padrão <b>MCP</b>) pode mexer na aba 🎞 Edição: cortar, legendar, ajustar o som, pôr transições e gerar o vídeo. Tudo aparece na tela na hora e sai com <b>Ctrl+Z</b>.</p>
+      <label style="display:flex;gap:8px;align-items:center;margin:10px 0;font-weight:600"><input type="checkbox" id="iaLigado" style="width:auto;min-height:0"> Permitir que a IA use o Studio</label>
+      <p class="dica" id="iaSit"></p>
+      <h4>Ligar ao app Claude (uma vez)</h4>
+      <ol class="dica" style="padding-left:18px">
+        <li><button class="peq" id="iaExtensao">🧩 Criar a extensão para o Claude</button> — a pasta abre com o arquivo selecionado.</li>
+        <li>Dê dois cliques no arquivo (ou arraste para o app Claude, em Configurações › Extensões) e confirme a instalação.</li>
+        <li>Numa conversa no app Claude, peça por exemplo: <i>“No Clara Studio, corta as pausas, põe legenda rosa e deixa a música abaixando quando eu falo.”</i></li>
+      </ol>
+      <details class="dica"><summary>Outra IA (MCP por linha de comando)</summary>
+        <p>Comando: <code id="iaCmd"></code></p>
+      </details>
+      <p class="dica" style="margin-top:10px">🔒 A porta só aceita este computador e muda de senha a cada abertura. O vídeo e o som não saem daqui: a IA lê o resumo do projeto (nomes, tempos, textos das legendas) e os retratos da prévia que pedir — isso vai para a empresa da IA que você ligou.</p>
+      <div style="text-align:right"><button class="peq" id="iaFechar">Fechar</button></div>
+    </dialog>
+    <!-- (1.0.0) 📦 o instalador traz só o programa; o resto vem daqui, quando a pessoa quiser -->
+    <dialog id="dlgComponentes" class="dlg-ia dlg-comp">
+      <h3 style="margin-top:0">📦 Componentes</h3>
+      <p class="dica">O Clara Studio vem enxuto e vai crescendo conforme você usa: baixe só o que precisar (uma vez; fica neste computador). Tudo vem do GitHub do Clara Studio e é conferido antes de instalar.</p>
+      <p class="dica" id="compAviso" hidden></p>
+      <div id="compLista"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px"><button class="peq" id="compTudo">⬇ Baixar tudo</button><button class="peq" id="compFechar">Fechar</button></div>
+    </dialog>
+  </header>
+  <div id="faixaAtualizar" hidden style="display:flex;gap:10px;align-items:center;justify-content:center;padding:8px 14px;background:#2b2140;border-bottom:1px solid #6b55a0"><span id="faixaAtualizarTexto"></span> <button type="button" id="btnAtualizar" class="pri">Atualizar agora</button> <button type="button" id="btnAtualizarDepois">Depois</button></div>
+  <main>
+    <section data-aba="cortes" hidden>
+      <div class="ctgrade">
+        <div class="pn ct-lado">
+          <div class="ct-marcar">
+            <button id="ctMarcarBtn" class="peq" title="Marcar vários vídeos e cortes para apagar de uma vez">☑ Marcar para apagar</button>
+            <span id="ctMarcarBarra" hidden><button id="ctApagarMarcados" class="peq ct-perigo">🗑 Apagar marcados (0)</button> <button id="ctMarcarSair" class="peq">Cancelar</button></span>
+          </div>
+          <details id="ctTrazer" class="pn" data-sec="trazer" open style="padding:8px 10px;margin:8px 0 0">
+            <summary style="cursor:pointer;font-weight:600">➕ Trazer vídeo do computador…</summary>
+            <div class="dica" style="display:grid;gap:6px;margin-top:6px">
+              <span>Qualquer vídeo: do celular, do WhatsApp, a Missa baixada do YouTube, um vídeo do OBS ou do Cast. <b>Deitado</b>: o Studio faz a versão em pé seguindo o rosto de quem fala. <b>Já em pé</b> (celular): só ajusta o tamanho e as cores (HDR). Depois ele aparece abaixo, em "Vídeos", e dá para cortar.</span>
+              <div class="linha" style="gap:6px;flex-wrap:wrap;align-items:center">
+                <label>trecho de <input id="ctTrzIni" placeholder="0:00:00" style="width:80px"></label>
+                <label>até <input id="ctTrzFim" placeholder="fim" style="width:80px"></label>
+                <label title="Vídeos de fora (OBS, YouTube) às vezes vêm com a voz adiantada em relação à boca. Positivo = atrasa a voz; negativo = adianta.">atraso do som <input id="ctTrzAtraso" type="number" step="50" value="0" style="width:70px"> ms</label>
+              </div>
+              <label style="display:flex;gap:6px;align-items:center" title="A transcrição é opcional: ela dá a legenda e as sugestões de corte. Sem ela, marque o trecho pelo vídeo."><input type="checkbox" id="ctTrzTranscrever" style="width:auto;min-height:0;margin:0"> 📝 Transcrever em seguida (legenda e sugestões)</label>
+              <button id="ctTrzBtn" class="peq prim" style="justify-self:start">Escolher o vídeo…</button>
+            </div>
+          </details>
+          <div id="ctEstado" class="dica" style="color:var(--ac);margin-top:8px;user-select:text;word-break:break-word"></div>
+          <details class="ct-sec" data-sec="hom" open>
+            <summary>Vídeos <span class="ct-n" id="ctNHom"></span></summary>
+            <div id="ctVideos" class="ct-videos"></div>
+            <div id="ctModelo" class="dica" hidden style="margin-top:8px">
+              Para transcrever (legenda e sugestões de corte), o Clara Studio precisa do <b>modelo de fala</b> (Whisper, ~540 MB, baixado uma vez do Hugging Face; depois funciona sem internet e nada sai do computador). Se o Cast já baixou neste computador, o Studio usa o mesmo.
+              <button id="ctBaixar" class="peq prim" style="margin-top:6px">Baixar o modelo de fala</button>
+            </div>
+          </details>
+          <details class="ct-sec" data-sec="cor" open>
+            <summary>Cortes prontos <span class="ct-n" id="ctNCor"></span><span class="dir"><button id="ctPasta" class="peq">Abrir os cortes</button></span></summary>
+            <div id="ctProntos" class="ct-videos"></div>
+            <div id="ctPub" hidden><div class="pn" style="margin-top:8px;padding:10px;display:grid;gap:6px">
+              <b id="ctPubNome" style="font-size:13px"></b>
+              <label class="dica">Legenda / descrição <textarea id="ctPubLegenda" rows="4" style="width:100%;resize:vertical"></textarea></label>
+              <div class="linha" style="gap:6px;flex-wrap:wrap">
+                <button id="ctPubMeta" class="peq prim" title="Abre o Meta Business Suite (Reels do Instagram e do Facebook), copia a legenda e mostra o vídeo na pasta para arrastar">Instagram / Facebook…</button>
+                <button id="ctPubStudio" class="peq" title="Envio à mão pelo YouTube Studio: copia a legenda e mostra o vídeo na pasta">YouTube Studio…</button>
+                <button id="ctPubFechar" class="peq">Fechar</button>
+              </div>
+              <span class="dica">Só publique com a concordância de quem aparece no vídeo.</span>
+            </div></div>
+          </details>
+        </div>
+        <dialog id="dlgApagar" class="ct-apagar">
+          <h3 style="margin:0 0 8px">🗑 Apagar</h3>
+          <div id="apLista" class="dica" style="max-height:180px;overflow:auto;margin-bottom:8px"></div>
+          <p class="dica" style="margin:0 0 6px">Vai para a Lixeira do Windows (dá para recuperar de lá).</p>
+          <label class="ap-op" id="apJuntoL"><input type="checkbox" id="apJunto"> <span id="apJuntoTxt"></span></label>
+          <div class="linha" style="gap:8px;margin-top:12px;justify-content:flex-end">
+            <button id="apCancelar" class="peq">Cancelar</button>
+            <button id="apOk" class="peq ct-perigo">🗑 Apagar</button>
+          </div>
+        </dialog>
+        <div class="pn ct-meio">
+          <video id="ctVideo" controls playsinline preload="metadata"></video>
+          <div class="ct-trecho">
+            <label class="dica">Início <input id="ctIni" style="width:80px"></label>
+            <button id="ctMarcaIni" class="peq" title="Marca o início no ponto em que o vídeo está">⟦ aqui</button>
+            <label class="dica">Fim <input id="ctFim" style="width:80px"></label>
+            <button id="ctMarcaFim" class="peq" title="Marca o fim no ponto em que o vídeo está">aqui ⟧</button>
+            <span id="ctDur" class="dica"></span>
+          </div>
+          <div class="ct-trecho">
+            <button id="ctVer" class="peq">▶ Ver o trecho</button>
+            <button id="ctGerar" class="peq prim">✂ Gerar corte</button>
+            <span id="ctGerarDica" class="dica"></span>
+          </div>
+          <div class="ct-trecho">
+            <label class="dica">🎵 Música de fundo <select id="ctMusica" style="width:auto;max-width:220px"><option value="">— nenhuma —</option></select></label>
+            <label class="dica" title="A música fica baixinha e abaixa mais ainda sozinha quando alguém fala">volume <input type="range" id="ctVolume" min="4" max="40" step="1" value="10" style="width:90px"> <span id="ctVolumeTxt">10%</span></label>
+            <button id="ctOuvir" class="peq" title="Ouvir a música no volume escolhido">♪ Ouvir</button>
+            <button id="ctMusicasPasta" class="peq" title="Coloque aqui as músicas (MP3, M4A, WAV…). Use só músicas liberadas: por exemplo, da Biblioteca de áudio do YouTube Studio com &quot;Atribuição não obrigatória&quot;">Pasta das músicas</button>
+            <audio id="ctAudio" loop></audio>
+          </div>
+          <div class="ct-trecho">
+            <label class="dica" title="Vídeo curto antes do corte (a música começa junto)">🎬 Abertura <select id="ctAbertura" style="width:auto;max-width:200px"><option value="">— nenhuma —</option></select></label>
+            <label class="dica" title="Vídeo curto depois do corte">Encerramento <select id="ctEncerramento" style="width:auto;max-width:200px"><option value="">— nenhum —</option></select></label>
+            <button id="ctVinhetasPasta" class="peq" title="Coloque aqui vídeos curtos (até 15 s). Vídeo deitado entra inteiro, reduzido, sobre o próprio vídeo desfocado">Pasta das vinhetas</button>
+          </div>
+          <div class="ct-trecho">
+            <label class="dica" title="Pedaços que saem do corte (ex.: alguém esqueceu a fala, uma pausa longa). Escreva início-fim, separados por ponto e vírgula. As partes que ficam são emendadas com um fade curto.">✂ Tirar do meio <input id="ctTirar" placeholder="1:20,9-1:24,2; 2:05-2:07" style="width:210px"></label>
+            <button id="ctPausas" class="peq" title="Preenche com as pausas de mais de 1,5 s dentro do trecho marcado (precisa da transcrição). Confira antes de gerar.">Sugerir pausas longas</button>
+          </div>
+          <div class="ct-trecho">
+            <label class="dica" title="Aparece em cima, à esquerda, por 5 segundos, no tempo indicado">👤 Nome <input class="ctNm" placeholder="Pe. Laurindo" style="width:130px"></label>
+            <label class="dica">função <input class="ctFn" placeholder="Paróquia São José Operário" style="width:170px"></label>
+            <label class="dica">aos <input class="ctNt" placeholder="0:00" style="width:60px"></label>
+          </div>
+          <div class="ct-trecho">
+            <label class="dica">👤 Nome <input class="ctNm" placeholder="(segunda pessoa)" style="width:130px"></label>
+            <label class="dica">função <input class="ctFn" style="width:170px"></label>
+            <label class="dica">aos <input class="ctNt" placeholder="1:02" style="width:60px"></label>
+          </div>
+          <div class="ct-trecho">
+            <label class="dica" style="display:flex;align-items:center;gap:6px"><input type="checkbox" id="ctBrasao" style="width:auto;min-height:0;margin:0" checked> 🛡 Brasão no canto <span id="ctBrasaoNome"></span></label>
+            <label class="dica" style="display:flex;align-items:center;gap:6px" title="O Reels aceita até 3 minutos. Se passar, o corte fica até 6% mais rápido (a voz não muda de tom); se nem assim couber, avisa."><input type="checkbox" id="ctCaber" style="width:auto;min-height:0;margin:0" checked> ⏱ Caber em 3 min (Reels)</label>
+            <span id="ctTotal" class="dica"></span>
+          </div>
+          <p class="dica">Sem transcrição: toque o vídeo e use <b>⟦ aqui</b> e <b>aqui ⟧</b> (ou escreva os tempos). Com transcrição: clique numa frase para marcar o <b>início</b>; Shift+clique marca o <b>fim</b>; Alt+clique <b>tira a frase</b> do corte. Duplo clique corrige o texto da frase (a legenda usa o texto corrigido).</p>
+        </div>
+        <div class="pn ct-texto">
+          <div class="rot">Sugestões de corte</div>
+          <div class="ct-mais dica" id="ctSugBarra" hidden>
+            <label>Duração <select id="ctSugDur" style="width:auto">
+              <option value="30-90">30 s a 1,5 min</option>
+              <option value="20-45">20 a 45 s</option>
+              <option value="30-60">30 s a 1 min</option>
+              <option value="60-90">1 a 1,5 min</option>
+              <option value="60-180">1 a 3 min (Reels)</option>
+            </select></label>
+            <input id="ctSugPal" placeholder="assunto: perdão, família…" title="Palavras separadas por vírgula: só entram trechos que falam delas (perdão também acha perdoar)" style="flex:1;min-width:150px">
+            <label title="Procura só dentro do trecho marcado (Início e Fim)"><input type="checkbox" id="ctSugDentro" style="width:auto;min-height:0;margin:0"> só no trecho marcado</label>
+            <button id="ctSugProcurar" class="peq prim" title="Nova lista de sugestões com a duração e o assunto escolhidos">🔎 Procurar</button>
+            <button id="ctSugMais" class="peq" title="Mais trechos, diferentes dos que já estão na lista">➕ Mais sugestões</button>
+          </div>
+          <div id="ctCandidatos"></div>
+          <div class="rot" style="margin-top:12px">Transcrição</div>
+          <div id="ctFalas" class="ct-falas"><p class="dica">Escolha um vídeo à esquerda.</p></div>
+        </div>
+      </div>
+    </section>
+    <section data-aba="bonequinhos" hidden>
+      <div class="bqgrade">
+        <div class="pn bq-form">
+          <h2 style="margin:0 0 4px">🧊 Vídeo 3-D</h2>
+          <p class="dica" style="margin:0 0 10px">Escreva o que o personagem vai falar: o Clara Studio faz o vídeo com o bonequinho em 3-D, a cabeça virando, a boca mexendo pela voz, piscadas, câmera e legenda. Tudo é feito neste computador (o 3-D usa a placa de vídeo NVIDIA).</p>
+          <div class="dica bq-junto" id="bqEstiloL">Desenho: <label><input type="radio" name="bqEstilo" id="bqEstilo3d" checked> 🧊 3-D</label> <label><input type="radio" name="bqEstilo" id="bqEstilo2d"> 2-D (o antigo)</label> <span id="bqSem3d"></span></div>
+          <div class="bq-modo"><label><input type="radio" name="bqModo" id="bqModoUm" checked> 🧍 Um personagem fala</label> <label><input type="radio" name="bqModo" id="bqModoConv"> 💬 Conversa (2 ou 3)</label></div>
+          <div class="linha" style="gap:10px;align-items:flex-end">
+            <label class="dica" style="flex:1">Cenário <select id="bqCenario" style="width:100%"></select></label>
+          </div>
+          <div id="bqQuemL" style="margin-top:6px"><div class="dica">Quem fala</div><select id="bqPacote" hidden></select><div id="bqQuemCartoes" class="bq-cartoes"></div></div>
+          <div id="bqTempoL" hidden style="margin-top:6px"><label class="dica">Tempo litúrgico <select id="bqTempo" style="width:100%"></select></label></div>
+          <label class="bq-op" id="bqVivoL" hidden style="margin-top:6px"><input type="checkbox" id="bqVivo" checked> 🌿 Cenário vivo (folhas, luzes e velas mexendo; demora um pouco mais)</label>
+          <div id="bqPacoteDesc" class="dica" style="margin:4px 0 6px"></div>
+          <div class="dica bq-junto" id="bqJuntoL">Aparecem junto: <span id="bqJunto"></span></div>
+          <div class="bq-formato" role="radiogroup" aria-label="Formato do vídeo">
+            <label class="bq-fmt"><input type="radio" name="bqFmt" id="bqFmt916" checked><span class="bq-fmt-tela em-pe"></span><span><b>📱 Em pé · 9:16</b><br><span class="dica">Reels, Status, Shorts</span></span></label>
+            <label class="bq-fmt"><input type="radio" name="bqFmt" id="bqFmt169"><span class="bq-fmt-tela deitado"></span><span><b>🖥 Deitado · 16:9</b><br><span class="dica">YouTube, telão</span></span></label>
+          </div>
+          <div class="dica bq-junto">No vídeo: <label title="O selo do Clara Studio no canto de cima"><input type="checkbox" id="bqSelo" checked> 🏷 Selo do Clara Studio</label> <label title="O texto da fala na parte de baixo do vídeo"><input type="checkbox" id="bqLegenda" checked> 💬 Legenda</label></div>
+          <div style="height:8px"></div>
+          <div id="bqConversa" hidden>
+            <div class="rot">Elenco <span class="dica">(marque 2 ou 3 e escolha a voz de cada um)</span></div>
+            <div id="bqElenco" class="bq-elenco"></div>
+            <div class="rot" style="margin-top:10px">Roteiro, fala por fala</div>
+            <div id="bqRoteiro" class="bq-roteiro"></div>
+            <div class="linha" style="gap:8px;margin:6px 0 4px">
+              <button id="bqFalaNova" class="peq">➕ Fala nova</button>
+              <button id="bqArqRoteiroBtn" class="peq" title="O roteiro em PDF, Word ou texto (ex.: o da Pastoral da Animação Infantil): o Studio separa as falas de cada personagem">📄 Abrir roteiro (PDF, Word)…</button>
+              <button id="bqColarBtn" class="peq">📋 Colar texto pronto…</button>
+              <button id="bqRoteiroLimpar" class="peq">🧹 Limpar</button>
+            </div>
+            <div id="bqColar" class="bq-sub" hidden>
+              <textarea id="bqColarTxt" rows="6" style="width:100%;resize:vertical" placeholder="Vovô: Bom dia, Miguel! Pronto para a Missa?&#10;Miguel: Pronto, vovô! Hoje eu levo a vela.&#10;Clarinha: E eu filmo tudo para as redes!"></textarea>
+              <div class="dica">Uma fala por linha, começando pelo nome do personagem e dois-pontos. Linha sem nome continua a fala de cima.</div>
+              <div class="linha" style="gap:8px;margin-top:4px"><button id="bqColarOk" class="peq">✔ Transformar em falas</button> <button id="bqColarCancelar" class="peq">Cancelar</button></div>
+            </div>
+            <div id="bqConvResumo" class="dica" style="margin:4px 0 6px"></div>
+            <div id="bqConvVel" class="dica" hidden>velocidade das vozes do Windows <input type="range" id="bqVelC" min="-4" max="4" step="1" value="-1" style="width:110px"> <span id="bqVelCTxt">mais devagar</span></div>
+          </div>
+          <div id="bqSoUm">
+          <label class="dica">Fala <textarea id="bqTexto" rows="7" style="width:100%;resize:vertical" placeholder="Bom dia, criançada! Hoje a gente vai conversar sobre a Missa de domingo."></textarea></label>
+          <div id="bqResumo" class="dica" style="margin:2px 0 10px"></div>
+          <div id="bqGestosL" hidden>
+            <div class="dica">Gesto em cada frase <span class="dica">(o corpo inteiro troca na frase marcada)</span></div>
+            <div id="bqGestos" class="bq-gestos"></div>
+          </div>
+          <div class="rot" style="margin-top:4px">Voz</div>
+          <label class="bq-op"><input type="radio" name="bqVoz" id="bqVozArq" checked> 🎙 Áudio gravado <span class="dica">(o melhor: alguém da PAI grava a fala no celular)</span></label>
+          <div id="bqBlocoArquivo" class="bq-sub">
+            <button id="bqAudioBtn" class="peq">Escolher o áudio…</button> <span id="bqAudioNome" class="dica">nenhum escolhido</span>
+            <div class="dica">O áudio deve dizer o mesmo texto da caixa acima (o texto vira a legenda).</div>
+          </div>
+          <label class="bq-op"><input type="radio" name="bqVoz" id="bqVozPer"> 🎭 Voz do personagem <span class="dica">(criada de uma amostra gravada; fala qualquer texto)</span></label>
+          <div id="bqBlocoPersonagem" class="bq-sub" hidden>
+            <div id="bqVpResumo" class="dica"></div>
+            <label id="bqVpExprL" class="dica" style="display:block;margin-top:6px" hidden>expressão <input type="range" id="bqVpExpr" min="0.3" max="1" step="0.1" value="0.5" style="width:110px"> <span id="bqVpExprTxt">natural</span></label>
+            <div class="dica">⏱ Pela CPU, cada segundo de fala leva uns 10 s para ser feito. <button id="bqVpIr" class="peq">🧑‍🎨 Vozes em Personagens</button></div>
+          </div>
+          <label class="bq-op"><input type="radio" name="bqVoz" id="bqVozWin"> 🖥 Voz do Windows <span class="dica">(para testar; soa mais robótica)</span></label>
+          <div id="bqBlocoWindows" class="bq-sub" hidden>
+            <select id="bqVozSel" style="width:auto"><option value="">carregando…</option></select>
+            <label class="dica">velocidade <input type="range" id="bqVel" min="-4" max="4" step="1" value="-1" style="width:110px"> <span id="bqVelTxt">mais devagar</span></label>
+          </div>
+          </div>
+          <label class="dica" style="display:block;margin-top:12px">Nome do vídeo <input id="bqNome" placeholder="(se ficar em branco: Bonequinhos + data)" style="width:100%"></label>
+          <div class="linha" style="margin-top:12px;align-items:center">
+            <button id="bqGerar" class="prim">🎬 Gerar vídeo</button>
+            <button id="bqParar" class="peq" hidden>⏹ Parar</button>          </div>
+          <div id="bqEstado" class="dica" style="color:var(--ac);margin-top:8px;user-select:text"></div>
+        </div>
+        <div class="pn bq-ver">
+          <video id="bqVideo" controls playsinline preload="metadata"></video>
+        </div>
+        <div class="pn bq-lista">
+          <div class="rot">Vídeos feitos <span class="ct-n" id="bqNHist"></span><button id="bqPasta" class="peq">Abrir a pasta</button></div>
+          <div class="ct-marcar" style="margin-bottom:8px">
+            <button id="bqMarcarBtn" class="peq" title="Marcar vários vídeos para apagar de uma vez" hidden>☑ Marcar para apagar</button>
+            <span id="bqMarcarBarra" hidden><button id="bqApagarMarcados" class="peq ct-perigo">🗑 Apagar marcados (0)</button> <button id="bqMarcarSair" class="peq">Cancelar</button></span>
+          </div>
+          <dialog id="dlgBqApagar" class="ct-apagar">
+            <h3 style="margin:0 0 8px">🗑 Apagar vídeos</h3>
+            <div id="bqApLista" class="dica" style="max-height:180px;overflow:auto;margin-bottom:8px"></div>
+            <p class="dica" style="margin:0 0 6px">Vão para a Lixeira do Windows (dá para recuperar de lá).</p>
+            <div class="linha" style="gap:8px;margin-top:12px;justify-content:flex-end">
+              <button id="bqApCancelar" class="peq">Cancelar</button>
+              <button id="bqApOk" class="peq ct-perigo">🗑 Apagar</button>
+            </div>
+          </dialog>
+          <div id="bqVideos" class="ct-videos"></div>
+          <p class="dica" style="margin-top:12px">Novo: 💬 Conversa — 2 ou 3 personagens, cada um com a sua fala, o seu gesto e a sua voz.</p>
+        </div>
+      </div>
+    </section>
+    <!-- 🎞 Edição (14/12/2026): editor de vídeo em camadas (edicao.js) -->
+    <section data-aba="edicao" hidden>
+      <div class="edgrade">
+        <div class="pn ed-midias" id="edMidiasPn">
+          <div class="rot">Mídias <button id="edImportar" class="peq" title="Vídeos, imagens e áudios (o programa faz uma cópia leve para a prévia)">➕ Mídias…</button></div>
+          <div class="dica">Arraste arquivos do Explorer para cá. Da lista, arraste para a timeline (ou duplo clique: entra na agulha).</div>
+          <div id="edMidias" class="ed-mlista"></div>
+        </div>
+        <div class="pn ed-ver">
+          <div class="ed-barra">
+            <input id="edNome" title="Nome do projeto (é também o nome do vídeo pronto)" aria-label="Nome do projeto">
+            <select id="edProjetos" title="Abrir outro projeto" aria-label="Abrir projeto"><option value="">📂 Abrir projeto…</option></select>
+            <button id="edNovo" class="peq" title="Começar um projeto novo (o atual fica salvo)">🆕 Novo</button>
+            <span class="bq-formato ed-fmt" role="radiogroup" aria-label="Formato do vídeo">
+              <label class="bq-fmt"><input type="radio" name="edFmt" id="edFmt916" checked><span class="bq-fmt-tela em-pe"></span><b>9:16</b></label>
+              <label class="bq-fmt"><input type="radio" name="edFmt" id="edFmt169"><span class="bq-fmt-tela deitado"></span><b>16:9</b></label>
+            </span>
+          </div>
+          <div class="ed-tela"><canvas id="edCanvas"></canvas></div>
+          <div class="ed-transporte">
+            <button id="edIni" class="peq" title="Início (Home)">⏮</button>
+            <button id="edPlay" class="peq" title="Tocar / pausar (Espaço)" style="min-width:56px">▶</button>
+            <button id="edFimBtn" class="peq" title="Fim (End)">⏭</button>
+            <span id="edTempo" class="ed-tempo">0:00.0 / 0:00.0</span>
+          </div>
+        </div>
+        <div class="pn ed-props">
+          <div id="edProps"></div>
+          <div class="ed-gerar">
+            <div class="linha" style="align-items:center;gap:8px"><button id="edGerar" class="prim">🎬 Gerar vídeo</button><button id="edParar" class="peq" hidden>⏹ Parar</button></div>
+            <div id="edEstado" class="dica" style="color:var(--ac);margin:6px 0;user-select:text"></div>
+            <div class="rot">Vídeos feitos <button id="edPasta" class="peq">Abrir a pasta</button></div>
+            <div id="edFeitos"></div>
+          </div>
+        </div>
+        <div class="pn ed-linhatempo">
+          <div class="ed-ferr">
+            <button id="edCortar" class="peq" title="Corta na agulha os clipes selecionados (ou todos que ela atravessa) — tecla C">✂ Cortar</button>
+            <button id="edTrans" class="peq" title="Põe transição (dissolver, 1 s) na emenda do clipe selecionado ou na que está debaixo da agulha — tecla T (Shift+T: pelo preto)">⧓ Transição</button>
+            <button id="edApagar" class="peq" title="Apaga os selecionados — Delete">🗑 Apagar</button>
+            <button id="edFechar" class="peq" title="Apaga e puxa o que vem depois na mesma faixa — Shift+Delete">⇤ Apagar e fechar</button>
+            <span class="sep"></span>
+            <button id="edDesf" class="peq" title="Desfazer — Ctrl+Z">↶</button>
+            <button id="edRef" class="peq" title="Refazer — Ctrl+Y">↷</button>
+            <button id="edSnap" class="peq" title="Snap: gruda nas pontas dos clipes e na agulha — tecla S">🧲 Snap</button>
+            <span class="sep"></span>
+            <button id="edZoomMenos" class="peq" title="Afastar (−, ou Ctrl+roda)">🔍−</button>
+            <input type="range" id="edZoomR" min="0.7" max="6" step="0.01" value="4.09" style="width:120px" aria-label="Zoom da timeline">
+            <button id="edZoomMais" class="peq" title="Aproximar (+, ou Ctrl+roda)">🔍+</button>
+            <button id="edCaber" class="peq" title="Mostrar a timeline inteira">⤢ Tudo</button>
+            <span class="sep"></span>
+            <button id="edFaixaV" class="peq">➕ Faixa de vídeo</button>
+            <button id="edFaixaA" class="peq">➕ Faixa de áudio</button>
+            <button id="edTexto" class="peq" title="Põe um texto na agulha, numa faixa de legenda (tecla L para escrever, ou transcreva um trecho pelo painel do clipe)">🔤 Texto</button>
+          </div>
+          <div id="edTl" class="ed-tl"></div>
+        </div>
+      </div>
+    </section>
+    <section data-aba="imagens">
+      <div class="imgrade">
+        <div class="pn im-esq" id="imEsq">
+          <div class="rot">Começar de um modelo</div>
+          <div class="im-modelos">
+            <button class="peq" data-immodelo="missa">⛪ Aviso de missa<small>story</small></button>
+            <button class="peq" data-immodelo="frase">❝ Frase do dia<small>post</small></button>
+            <button class="peq" data-immodelo="aniversario">🎂 Aniversariantes<small>post retrato</small></button>
+            <button class="peq" data-immodelo="capa">▶ Capa de vídeo<small>1280×720</small></button>
+            <button class="peq" data-immodelo="cartaz">📄 Cartaz A4<small>para imprimir</small></button>
+          </div>
+          <div class="rot" style="margin-top:12px">Pôr na arte</div>
+          <div class="im-por">
+            <button class="peq" id="imPorTitulo" title="Título grande">🅰 Título</button>
+            <button class="peq" id="imPorTexto" title="Texto (tecla T)">🔤 Texto</button>
+            <button class="peq" data-imforma="ret">▭ Retângulo</button>
+            <button class="peq" data-imforma="elipse">◯ Círculo</button>
+            <button class="peq" data-imforma="linha">─ Linha</button>
+            <button class="peq" id="imPorFoto" title="Escolher fotos do computador e pôr na arte">🖼 Foto…</button>
+          </div>
+          <div class="rot" style="margin-top:12px" title="Gerada pela IA de imagens instalada neste computador (nada sai daqui)">🎨 Gerar ilustração</div>
+          <div id="imGer" class="im-ger">
+            <textarea id="imGerTxt" rows="3" placeholder="Descreva a cena em português. Ex.: coroa do advento com quatro velas, três acesas, roxas e uma rosa, noite estrelada"></textarea>
+            <div class="linha" style="gap:6px;align-items:center">
+              <select id="imGerEstilo" title="Estilo da ilustração">
+                <option value="folheto">Folheto (vetor)</option><option value="pintura">Pintura clássica</option><option value="vitral">Vitral</option>
+                <option value="aquarela">Aquarela</option><option value="infantil">Infantil</option><option value="foto">Foto realista</option>
+              </select>
+              <label class="dica" style="display:inline-flex;gap:4px;align-items:center" title="A ilustração ocupa a arte toda e vai para trás"><input type="checkbox" id="imGerFundo" style="width:auto;min-height:0" checked> fundo</label>
+            </div>
+            <div class="linha" style="gap:6px;align-items:center"><button id="imGerar" class="prim peq">🎨 Gerar</button><button id="imGerCancelar" class="peq" hidden>✖ Parar</button><span id="imGerSit" class="dica"></span><span id="imGerTrad" class="dica" hidden style="cursor:help">ℹ</span></div>
+            <div id="imTradInst" class="dica" hidden>🌐 Para descrever em português com tradução completa, instale o tradutor (uma vez, ~190 MB, funciona sem internet depois): <button id="imTradBtn" class="peq">Instalar o tradutor</button> <span id="imTradSit"></span></div>
+            <progress id="imGerBarra" max="1" value="0" hidden style="width:100%"></progress>
+          </div>
+          <div class="rot" style="margin-top:12px">Fotos <button id="imImportar" class="peq" title="Trazer fotos para a lista (o programa guarda uma cópia)">➕ Fotos…</button></div>
+          <div id="imFotos" class="im-fotos"></div>
+          <div class="rot" style="margin-top:12px">Bonequinhos e brasão</div>
+          <div id="imRecursos" class="im-recursos"></div>
+        </div>
+        <div class="pn im-meio">
+          <div class="ed-barra">
+            <input id="imNome" title="Nome da arte (é também o nome do arquivo pronto)" aria-label="Nome da arte">
+            <select id="imProjetos" title="Abrir outra arte" aria-label="Abrir arte"><option value="">📂 Abrir arte…</option></select>
+            <button id="imNovo" class="peq" title="Começar uma arte nova, do mesmo tamanho (a atual fica salva)">🆕 Nova</button>
+            <select id="imTam" title="Tamanho da arte" aria-label="Tamanho"></select>
+            <button id="imTamLivre" class="peq" title="Tamanho livre, em pixels">⇲</button>
+            <span class="sep"></span>
+            <button id="imDesf" class="peq" title="Desfazer — Ctrl+Z">↶</button>
+            <button id="imRef" class="peq" title="Refazer — Ctrl+Y">↷</button>
+            <span id="imZoom" class="dica"></span>
+          </div>
+          <div class="im-area" id="imArea"><canvas id="imCanvas"></canvas></div>
+        </div>
+        <div class="pn im-dir">
+          <div id="imProps"></div>
+          <div class="rot" style="margin-top:12px">Camadas <span class="dica" style="text-transform:none;letter-spacing:0">a de cima fica na frente</span></div>
+          <div id="imCamadas" class="im-camadas"></div>
+          <div class="ed-gerar">
+            <div class="linha" style="align-items:center;gap:6px;flex-wrap:wrap">
+              <button id="imExportar" class="prim">💾 Salvar imagem</button>
+              <select id="imFormato" title="PNG: melhor qualidade (e fundo transparente quando houver) · JPG: arquivo menor, bom para WhatsApp"><option value="png">PNG</option><option value="jpg">JPG</option></select>
+              <button id="imParaEdicao" class="peq" title="Salva e já põe na 🎞 Edição (como imagem na timeline)">🎞 Para a Edição</button>
+            </div>
+            <div id="imEstado" class="dica" style="color:var(--ac);margin:6px 0"></div>
+            <div class="rot">Artes salvas <button id="imPasta" class="peq">Abrir a pasta</button></div>
+            <div id="imFeitas"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section data-aba="personagens" hidden>
+      <div class="pegrade">
+        <div class="pn pe-lista">
+          <h2 style="margin:0 0 4px">🧸 Bonequinhos</h2>
+          <p class="dica" style="margin:0 0 10px">Cada bonequinho (personagem) tem o desenho (as folhas) e a voz. Escolha um para ver e ajustar.</p>
+          <div class="linha" style="gap:6px;margin-bottom:10px;flex-wrap:wrap">
+            <button id="peNovoBtn" class="peq">＋ Novo personagem</button>
+            <button id="bqColecoesBtn" class="peq" title="Criar coleções (ex.: Animação Infantil, Coroinhas e Acólitos) e escolher quem está em cada uma">📚 Coleções…</button>
+            <button id="peKitBtn" class="peq" title="Abre a pasta com o modelo de folha, o exemplo de estilo e as instruções (também servem para pedir a uma IA)">⬇ Modelo de folha</button>
+          </div>
+          <div id="bqColecoesEd" class="bq-sub" hidden style="margin-bottom:10px"></div>
+          <div id="peNovoL" class="pe-aviso" hidden style="flex-direction:column;align-items:stretch">
+            <label class="dica">Nome <input id="peNovoNome" maxlength="40" placeholder="ex.: Dona Rosa"></label>
+            <label class="dica">Como ele é <input id="peNovoDesc" maxlength="120" placeholder="ex.: a vovó que conta histórias da Bíblia"></label>
+            <div class="linha" style="gap:6px"><button id="peNovoOk" class="peq prim">Criar</button><button id="peNovoCancelar" class="peq">Cancelar</button></div>
+          </div>
+          <div id="peLista" class="pe-itens"></div>
+        </div>
+        <div class="pn pe-ficha">
+          <div class="linha" style="gap:12px;align-items:flex-start">
+            <img id="peFoto" class="pe-foto" alt="" hidden>
+            <div style="flex:1;min-width:0">
+              <button id="peVoltar" class="peq" hidden style="margin-bottom:6px">← Voltar para o personagem</button>
+              <h2 id="peNome" style="margin:0 0 2px"></h2>
+              <div id="peDesc" class="dica" style="margin-bottom:8px"></div>
+              <div id="peEdita" hidden>
+                <div class="linha" style="gap:8px;flex-wrap:wrap">
+                  <label class="dica" style="flex:1;min-width:160px">Nome <input id="peENome" maxlength="40" style="width:100%"></label>
+                  <label class="dica">Tamanho na cena <select id="peETam" style="width:auto"><option value="pequeno">pequeno (criança)</option><option value="medio">médio</option><option value="grande">grande (adulto alto)</option></select></label>
+                </div>
+                <label class="dica" style="display:block;margin-top:4px">Como ele é <input id="peEDesc" maxlength="120" style="width:100%"></label>
+              </div>
+            </div>
+          </div>
+
+          <div id="peFolhasL">
+            <div class="rot" style="margin-top:14px">🖼 Folhas</div>
+            <div id="peFolhasProg" class="dica" hidden>Personagem que veio com o programa.</div>
+            <div id="pe3dL" class="pe-aviso" hidden><span class="dica" id="pe3dSit"></span> <button id="pe3dBtn" class="peq">🧊 Fazer o 3-D</button></div>
+            <div id="peFolhasCria" hidden>
+              <div id="pePassos" class="pe-passos"></div>
+              <div id="peMontadorFalta" class="pe-aviso" hidden>
+                <span class="dica">Para montar personagens, o Studio precisa do <b>montador</b> (gratuito, instalado uma vez neste computador: uns 150 MB).</span>
+                <button id="peInstalarMontador" class="peq">⬇ Instalar o montador</button>
+              </div>
+              <p class="dica" style="margin:6px 0">Peça ao Grok as folhas com o <b>📋 Copiar pedido ao Grok</b> (fundo verde, em pé, o rosto sempre no mesmo lugar e o vídeo falando com a boca abrindo bem) e traga o .zip.</p>
+              <div class="linha" style="gap:8px;align-items:center;margin:4px 0 8px;flex-wrap:wrap">
+                <button id="peGrokBtn" class="peq" title="Copia o pedido para o Grok já com o nome, o apelido e os gestos deste personagem">📋 Copiar pedido ao Grok</button>
+                <button id="pePacoteBtn" class="peq" title="O .zip do Grok com a imagem parada, o vídeo falando e os gestos: entra tudo de uma vez">📦 Pacote do Grok (.zip)…</button>
+                <span class="dica">ou escolha cada folha abaixo</span>
+              </div>
+              <div class="pe-slots">
+                <div class="pe-slot"><b>1. Parado</b> <span class="dica">(imagem)</span><img id="peImgParado" alt="" hidden><button class="peq" data-pe-folha="parado">Escolher imagem…</button></div>
+                <div class="pe-slot"><b>2. Falando</b> <span class="dica">(vídeo de 3 a 5 s, só a boca mexe)</span><div id="peVidBoca" class="dica"></div><button class="peq" data-pe-folha="boca">Escolher vídeo…</button></div>
+              </div>
+              <div class="dica" style="margin-top:8px"><b>3. Gestos</b> (opcionais: imagem + vídeo de 3 s começando parado)</div>
+              <div id="peGestos" class="pe-gestos"></div>
+              <div class="linha" style="gap:6px;align-items:center"><select id="peGestoNovo" style="width:auto"></select><button id="peGestoAdd" class="peq">＋ Gesto</button></div>
+
+              <div id="peMarcaL" hidden>
+                <div class="dica" style="margin-top:12px"><b>4. Olhos e boca</b> — arraste os círculos para cima dos olhos e o retângulo para cima da boca (o puxador do canto muda o tamanho).</div>
+                <div id="peMarca" class="pe-marca">
+                  <div class="pe-olho" data-olho="0"><i></i></div><div class="pe-olho" data-olho="1"><i></i></div>
+                  <div class="pe-boca"><i></i></div>
+                </div>
+                <div class="linha" style="gap:6px;align-items:center;margin-top:6px">
+                  <button id="peMarcaOk" class="peq">✔ Marcação certa</button><span id="peMarcaSit" class="dica"></span>
+                </div>
+              </div>
+
+              <div class="linha" style="gap:8px;align-items:center;margin-top:14px;flex-wrap:wrap">
+                <button id="peMontar" class="prim">🛠 Montar o personagem</button>
+                <span id="peFalta" class="dica"></span>
+              </div>
+              <div id="peCriaEstado" class="dica" style="color:var(--ac);margin-top:6px;user-select:text"></div>
+              <button id="peApagar" class="peq ct-perigo" style="margin-top:12px">🗑 Apagar este personagem</button>
+            </div>
+          </div>
+
+          <div id="peVozL">
+          <div class="rot" style="margin-top:18px">🎙 Voz</div>
+          <div id="peVozAntes" class="dica" hidden>A voz entra depois que o personagem for montado.</div>
+          <div id="peVozCorpo">
+          <p class="dica" style="margin:0 0 8px">Mande uma gravação de 15 a 30 s na voz do personagem (sem música nem eco). O Studio cria a voz e depois fala qualquer texto com ela.
+            Pode mandar outras amostras e escolher a melhor. <b>Use só vozes de quem autorizou</b> (um "pode" por escrito, até pelo WhatsApp). Tudo fica neste computador.</p>
+          <div class="linha" style="gap:8px;align-items:center;flex-wrap:wrap">
+            <label class="dica">Motor <select id="peMotor" style="width:auto">
+              <option value="qwen">Qwen3-TTS — o mais natural</option>
+              <option value="chatterbox">Chatterbox — com marca d'água de IA e ajuste de expressão</option>
+              <option value="leve">Leve — rápido e pequeno (~1,3 GB)</option>
+            </select></label>
+          </div>
+          <div id="peMotorFalta" class="pe-aviso" hidden>
+            <span class="dica">Este motor ainda não está instalado neste computador. Ele é gratuito e é instalado uma vez: baixa <span id="peMotorTam">uns 4 a 5 GB</span> e depois funciona sem internet.</span>
+            <button id="peInstalar" class="peq">⬇ Instalar o motor</button>
+          </div>
+          <div id="peAmostras" class="bq-vp-lista" style="margin-top:8px"></div>
+          <button id="peEnviar" class="peq" title="Um ou vários áudios (segure Ctrl para escolher mais de um): viram uma gravação só">＋ Enviar amostra (um ou vários áudios)…</button>
+          <div id="peRvc" class="pe-aviso" style="margin-top:10px;display:block" hidden>
+            <b>✨ Melhorar com RVC</b> <span class="dica">— deixa o timbre mais fiel ao da pessoa. Funciona com qualquer motor acima; precisa de placa de vídeo NVIDIA.
+              Para ficar bom, mande uma amostra de <b>3 a 10 minutos</b> de fala (o RVC usa a gravação inteira).</span>
+            <div id="peRvcFalta" style="margin-top:6px"><span class="dica">O RVC ainda não está instalado. Ele baixa uns 12 GB na pasta que você escolher (pode ser um HD grande).
+              Se a pasta já tiver um RVC, o Studio só passa a usar.</span> <button id="peRvcInstalar" class="peq">⬇ Instalar o RVC…</button></div>
+            <div id="peRvcOk" style="margin-top:6px">
+              <label class="dica"><input type="checkbox" id="peRvcUsar"> Usar o RVC nas falas deste personagem</label>
+              <span id="peRvcSit" class="dica"></span>
+              <button id="peRvcTreinar" class="peq">🎓 Treinar o RVC com a amostra escolhida</button>
+            </div>
+          </div>
+          <div id="peVozEstado" class="dica" style="color:var(--ac);margin-top:6px;user-select:text"></div>
+          </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section data-aba="cenarios" hidden>
+      <div class="cngrade">
+        <div class="pn cn-lista">
+          <h2 style="margin:0 0 4px">🏞 Cenários</h2>
+          <p class="dica" style="margin:0 0 10px">Os lugares onde os bonequinhos ficam. Desligue os que a paróquia não usa: eles somem da lista do 2-D (e voltam quando ligar de novo).</p>
+          <div class="linha" style="gap:6px;margin-bottom:10px;flex-wrap:wrap">
+            <button id="cnNovoBtn" class="peq">＋ Novo cenário</button>
+            <button id="cnKitBtn" class="peq" title="Abre a pasta com os prompts para pedir o cenário a uma IA (Grok, ChatGPT, Gemini…)">⬇ Prompts para a IA</button>
+          </div>
+          <div id="cnNovoL" class="pe-aviso" hidden style="flex-direction:column;align-items:stretch">
+            <label class="dica">Nome <input id="cnNovoNome" maxlength="40" placeholder="ex.: Sala de catequese"></label>
+            <div class="linha" style="gap:6px"><button id="cnNovoOk" class="peq prim">Criar</button><button id="cnNovoCancelar" class="peq">Cancelar</button></div>
+          </div>
+          <div class="dica" style="margin:4px 0 6px"><span id="cnContagem"></span> · <button id="cnTodosLig" class="peq">Ligar todos</button></div>
+          <div id="cnLista" class="cn-itens"></div>
+        </div>
+        <div class="pn cn-ficha">
+          <div id="cnVazio" class="dica">Escolha um cenário à esquerda.</div>
+          <div id="cnFicha" hidden>
+            <div class="linha" style="gap:10px;align-items:center;flex-wrap:wrap">
+              <h2 id="cnNome" style="margin:0;flex:1;min-width:160px"></h2>
+              <label class="cn-chave"><input type="checkbox" id="cnLigado"> Ligado <span class="dica">(aparece no 2-D)</span></label>
+            </div>
+            <div id="cnDoPrograma" class="dica" style="margin:4px 0 8px" hidden>Cenário que veio com o programa: dá para ligar ou desligar.</div>
+            <div id="cnEdita" hidden style="margin:6px 0 8px">
+              <label class="dica">Nome <input id="cnENome" maxlength="40" style="width:260px"></label>
+            </div>
+            <div class="cn-formatos">
+              <div class="cn-fmt">
+                <b>🖥 Deitado (16:9)</b> <span class="dica">YouTube, telão</span>
+                <div class="cn-prev cn-prev169"><img id="cnImg169" alt="" hidden><video id="cnVid169" muted loop playsinline hidden></video><span id="cnSem169" class="dica">sem imagem</span></div>
+                <div class="linha cn-bt" data-fmt="169">
+                  <button class="peq" data-cn-arq="fundo169">🖼 Imagem…</button>
+                  <button class="peq" data-cn-arq="vivo169">🎬 Vídeo (vivo)…</button>
+                  <button class="peq" data-cn-tirar="vivo169" hidden>✕ vídeo</button>
+                  <button class="peq" data-cn-tirar="fundo169" hidden>✕ imagem</button>
+                </div>
+              </div>
+              <div class="cn-fmt">
+                <b>📱 Em pé (9:16)</b> <span class="dica">Reels, Status, Shorts</span>
+                <div class="cn-prev cn-prev916"><img id="cnImg916" alt="" hidden><video id="cnVid916" muted loop playsinline hidden></video><span id="cnSem916" class="dica">sem imagem</span></div>
+                <div class="linha cn-bt" data-fmt="916">
+                  <button class="peq" data-cn-arq="fundo">🖼 Imagem…</button>
+                  <button class="peq" data-cn-arq="vivo">🎬 Vídeo (vivo)…</button>
+                  <button class="peq" data-cn-tirar="vivo" hidden>✕ vídeo</button>
+                  <button class="peq" data-cn-tirar="fundo" hidden>✕ imagem</button>
+                </div>
+              </div>
+            </div>
+            <div id="cnPacoteL" class="linha" style="gap:6px;margin-top:8px;flex-wrap:wrap;align-items:center" hidden>
+              <button id="cnPacoteBtn" class="peq" title="O .zip do Grok com a imagem deitada, a em pé e os vídeos: entra tudo de uma vez">📦 Pacote do Grok (.zip)…</button>
+              <span class="dica">Peça pelo <b>⬇ Baixar pedido ao Grok</b> aqui embaixo e traga o .zip que ele devolver.</span>
+            </div>
+            <div id="cnEstado" class="dica" style="color:var(--ac);margin-top:8px;user-select:text"></div>
+
+            <details id="cnPromptL" class="pn" style="margin-top:12px;padding:8px 10px">
+              <summary style="cursor:pointer;font-weight:600">✨ Pedir este cenário a uma IA (prompt pronto)</summary>
+              <div style="display:grid;gap:6px;margin-top:8px">
+                <label class="dica">O lugar <input id="cnPLugar" placeholder="ex.: a sala de catequese com mural colorido, mesinhas e uma imagem de Nossa Senhora" style="width:100%"></label>
+                <label class="dica">Época e clima <input id="cnPEpoca" placeholder="ex.: dezembro, noite quente de verão" style="width:100%"></label>
+                <label class="dica">O que mexe no vídeo <input id="cnPMexe" placeholder="ex.: luzinhas piscando, chamas das velas tremulando" style="width:100%"></label>
+                <div class="linha" style="gap:6px;flex-wrap:wrap">
+                  <button class="peq" data-cn-prompt="169">📋 Copiar: imagem deitada</button>
+                  <button class="peq" data-cn-prompt="916">📋 Copiar: imagem em pé</button>
+                  <button class="peq" data-cn-prompt="video">📋 Copiar: vídeo</button>
+                  <button class="peq prim" id="cnPedidoBtn" title="Um pedido só, para o Grok devolver tudo num .zip (deitada, em pé e os vídeos); salva um .txt e copia">⬇ Baixar pedido ao Grok (pacote .zip)</button>
+                </div>
+                <textarea id="cnPTexto" rows="9" readonly style="width:100%;resize:vertical;font-size:12px"></textarea>
+                <span class="dica">Peça primeiro a deitada; depois, anexando a deitada aprovada, a em pé. O vídeo sai da imagem aprovada. Sem pessoas e sem letras: os bonequinhos entram pelo Studio.</span>
+              </div>
+            </details>
+            <button id="cnApagar" class="peq ct-perigo" style="margin-top:12px" hidden>🗑 Apagar este cenário</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+  </main>
+<script src="app.js"></script>
+<script src="cortes.js"></script>
+<script src="bonequinhos.js"></script>
+<script src="personagens.js"></script>
+<script src="cenarios.js"></script>
+<script src="edicao.js"></script>
+<script src="imagens.js"></script>
+<script src="tutuba.js"></script>
+</body>
+</html>
