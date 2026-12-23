@@ -389,3 +389,22 @@ header.topo{position:sticky;top:0;z-index:60}
 .comp-item .ok{color:#7ad48a;font-weight:600;white-space:nowrap}
 .comp-item .and{white-space:nowrap}
 .comp-item > button,.comp-item > span{flex:none;white-space:nowrap}
+
+/* (1.0.1) ☁ Paróquia */
+section[data-aba="paroquia"]{padding:16px;max-width:1100px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.par-on{color:var(--ok)!important}.par-off{color:var(--av)!important}
+.par-and{display:flex;gap:10px;align-items:center;margin-top:10px}.par-and progress{flex:0 0 260px;accent-color:var(--ac)}
+.par-erro{color:#ff8a80!important}.par-okmsg{color:var(--ok)!important}
+.par-filtros{display:flex;gap:8px;flex-wrap:wrap}
+.par-filtros .sel{border-color:var(--ac);background:var(--acx)}
+.par-novo{background:var(--ac);color:var(--onac);border-radius:9px;padding:0 6px;font-size:11px;font-weight:700}
+#parLista{display:flex;flex-direction:column;gap:10px}
+.par-grupo{padding:6px 12px}
+.par-gtit{padding:6px 0 2px}
+.par-linha{display:grid;grid-template-columns:1fr 210px 290px;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--bd)}
+.par-grupo>.par-linha:first-child{border-top:0}
+.par-nome{display:flex;flex-direction:column;min-width:0}.par-nome b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.par-sit{font-size:12px;color:var(--su)}.par-sit.ok{color:var(--ok)}.par-sit.nv{color:var(--ac)}.par-sit.aq{color:var(--dourado)}.par-sit.av{color:var(--av)}
+.par-acoes{display:flex;gap:6px;justify-content:flex-end}
+.par-tirar{opacity:.7}
+.par-vazio{text-align:center;padding:30px}

@@ -21,7 +21,7 @@
     <RootNamespace>MiguelAngelusStudio</RootNamespace>
     <ApplicationIcon>..\marca\icone.ico</ApplicationIcon>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <Product>Clara Studio</Product>
     <Description>Clara Studio — vídeos e animações da Pascom (série MiguelAngelus)</Description>
     <Copyright>Copyright (c) 2026 Marcio Aurelio Rios Martins — licença MIT</Copyright>
@@ -44,6 +44,9 @@
     <Compile Include="..\..\cast\programa\Motor\Vertical.cs" Link="DoCast\Vertical.cs" />
     <Compile Include="..\..\cast\programa\Motor\Cortes.cs" Link="DoCast\Cortes.cs" />
     <Compile Include="..\..\cast\programa\Rastreio\Rostos.cs" Link="DoCast\Rostos.cs" />
+    <!-- (1.0.1) ☁ Paróquia: o cofre (DPAPI) e a volta do login do Google, os mesmos do Cast -->
+    <Compile Include="..\..\cast\programa\Cofre.cs" Link="DoCast\Cofre.cs" />
+    <Compile Include="..\..\cast\programa\RetornoGoogle.cs" Link="DoCast\RetornoGoogle.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="web\**\*" CopyToOutputDirectory="PreserveNewest" />

@@ -22,6 +22,8 @@ namespace MiguelAngelusStudio
         string ultBq = ""; bool ultBqRodando; string bqAudio;
         string ultVoz = ""; bool ultVozOcupado;
         string ultCria = ""; bool ultCriaOcupado;
+        string ultPar = ""; bool ultParOcupado; int ultParPc = -1;
+        void EnviarPar() => Enviar(Paroquia.Lista());
 
         static Config Cfg => Config.Atual;
         static string PastaVideos => Cfg.PastaTrabalho;
@@ -143,6 +145,10 @@ namespace MiguelAngelusStudio
             var cp = CriarPersonagem.Estado ?? ""; bool cpo = CriarPersonagem.Ocupado;
             if (cp != ultCria || cpo != ultCriaOcupado) EnviarPe();
             ultCria = cp; ultCriaOcupado = cpo;
+            // ☁ paróquia: o andamento do envio/baixa
+            var pe = Paroquia.Estado ?? ""; bool po = Paroquia.Ocupado; int pc = Paroquia.Porcento;
+            if (pe != ultPar || po != ultParOcupado || pc != ultParPc) Enviar(Paroquia.Andamento());
+            ultPar = pe; ultParOcupado = po; ultParPc = pc;
             // "transcrever depois de preparar": quando a versão em pé fica pronta
             if (transcreverDepois != null && !ocupado)
             {
@@ -1220,6 +1226,50 @@ namespace MiguelAngelusStudio
                         break;
                     }
                 case "transcreverSozinho": Cfg.TranscreverSozinho = Sim("on"); Config.Salvar(); break;
+
+                // ---------- (1.0.1) ☁ Paróquia: compartilhar pela nuvem da paróquia (Google Drive) ----------
+                case "parLista":
+                    Enviar(Paroquia.Lista());
+                    if (Paroquia.Lida == null && Paroquia.Conectado && !Paroquia.Ocupado) _ = Paroquia.Ler(() => Na(EnviarPar));
+                    break;
+                case "parLer": _ = Paroquia.Ler(() => Na(EnviarPar)); break;
+                case "parArquivoCliente":
+                case "parConectar":
+                    {
+                        if (Txt("tipo") == "parArquivoCliente")
+                        {
+                            using var od = new OpenFileDialog { Title = "Arquivo JSON do ID do cliente (Google Cloud)", Filter = "JSON|*.json" };
+                            if (od.ShowDialog(this) != DialogResult.OK) break;
+                            try { Paroquia.DefinirCliente(File.ReadAllText(od.FileName)); }
+                            catch (Exception ex) { Enviar(new { tipo = "parMsg", erro = ex.Message }); break; }
+                        }
+                        Enviar(new { tipo = "parMsg", texto = "Termine a entrada na conta da paróquia no navegador…" });
+                        _ = System.Threading.Tasks.Task.Run(async () =>
+                        {
+                            try { await Paroquia.Conectar(); Na(() => { Activate(); Enviar(new { tipo = "parMsg", texto = "Ligado à nuvem da paróquia." }); EnviarPar(); _ = Paroquia.Ler(() => Na(EnviarPar)); }); }
+                            catch (Exception ex) { Na(() => Enviar(new { tipo = "parMsg", erro = ex.Message })); }
+                        });
+                        break;
+                    }
+                case "parDesconectar": Paroquia.Desconectar(); EnviarPar(); break;
+                case "parMandar":
+                case "parBaixar":
+                case "parTirar":
+                    {
+                        var t = Txt("item"); var id = Txt("id");
+                        var partes = m.TryGetProperty("partes", out var pp) && pp.ValueKind == JsonValueKind.Array ? pp.EnumerateArray().Select(x => x.GetString() ?? "").ToArray() : new[] { "" };
+                        if (!Paroquia.Tipos.Contains(t) || string.IsNullOrEmpty(id) || partes.Length == 0) break;
+                        var tipoMsg = Txt("tipo");                   // (a mensagem some depois daqui: o fim roda mais tarde)
+                        Action fim = () => Na(() =>
+                        {
+                            Enviar(new { tipo = "parMsg", texto = Paroquia.UltimoOk, erro = Paroquia.UltimoErro });
+                            EnviarPar();
+                            if (tipoMsg == "parBaixar") { EnviarPe(); EnviarBqLista(); EnviarCn(); EnviarImgFeitas(); EnviarCortesLista(); Enviar(new { tipo = "imgFotos", fotos = Imagens.Fotos().Select(f => new { id = f.Id, nome = f.Nome, url = f.Url }) }); Enviar(new { tipo = "imgProjetos", projetos = Imagens.Projetos() }); }
+                        });
+                        _ = tipoMsg == "parMandar" ? Paroquia.Mandar(t, id, partes, fim) : tipoMsg == "parBaixar" ? Paroquia.Baixar(t, id, partes, fim) : Paroquia.Tirar(t, id, partes, fim);
+                        EnviarPar();
+                        break;
+                    }
                 case "abrirLink":
                     {
                         var u = Txt("url");

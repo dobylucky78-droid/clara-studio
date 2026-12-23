@@ -18,9 +18,9 @@ $$('header nav [data-aba]').forEach(b => b.addEventListener('click', () => {
 $$('header nav [data-grupo]').forEach(b => b.addEventListener('click', () =>
   (document.querySelector(`header nav [data-de="${b.dataset.grupo}"][data-aba="${ultimaAnimacao()}"]`) || document.querySelector(`header nav [data-de="${b.dataset.grupo}"]`)).click()));
 
-// tela de abertura: fica pelo menos 2,5 s e sai quando o programa responde (no navegador, sai sozinha)
+// tela de abertura: fica pelo menos 5 s e sai quando o programa responde (no navegador, sai sozinha)
 const splashDesde = Date.now();
-const tirarSplash = () => setTimeout(() => { const s = $('#splash'); if (!s || s.classList.contains('saindo')) return; s.classList.add('saindo'); setTimeout(() => s.remove(), 400); }, Math.max(0, 2500 - (Date.now() - splashDesde)));
+const tirarSplash = () => setTimeout(() => { const s = $('#splash'); if (!s || s.classList.contains('saindo')) return; s.classList.add('saindo'); setTimeout(() => s.remove(), 400); }, Math.max(0, 5000 - (Date.now() - splashDesde)));   // (1.0.1) pelo menos 5 s, como no Clara Mídias
 if (!NO_APP) tirarSplash();
 setTimeout(tirarSplash, 8000);   // garantia
 

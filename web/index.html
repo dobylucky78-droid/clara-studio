@@ -34,15 +34,15 @@
         <div class="dica">Vídeos e animações da Pascom · da série MiguelAngelus · <span id="sobreVersao"></span> <button type="button" id="btnBuscarVersao" title="Procurar agora se saiu uma versão nova do Clara Studio">⬆ Buscar atualização</button></div></div></div>
       <p>O <b>Clara Studio</b> é o programa de vídeos da Pascom da <b>Paróquia São José Operário</b>: cortes para Reels, Shorts e
         Status a partir de qualquer vídeo e, em breve, animações com os nossos bonequinhos, em 2D e em 3D.</p>
-      <p>O nome é uma homenagem à <b>Ana Clara</b>, coroinha da paróquia e especialista em vídeos para as redes sociais,
-        com várias contribuições no programa. A anjinha do ícone, de cabelo cacheado, alva de coroinha
+      <p>O nome é uma homenagem à <b>Ana Clara</b>, a <b>Clarinha</b>: coroinha da paróquia, especialista em blogs e redes sociais
+        e irmã do <b>Miguel</b>, criador do <b>MiguelAngelus</b>, com várias contribuições no programa. A anjinha do ícone, de cabelo cacheado, alva de coroinha
         e claquete na mão, é ela em desenho — para lembrar que servir no altar e contar a fé em vídeo são maneiras de anunciar o Evangelho, e que
         os jovens têm lugar nos dois.</p>
       <p class="dica"><b>Clara</b>, de quem ilumina e deixa as coisas claras; <b>Studio</b>, de onde os vídeos nascem. É o quinto programa
         da série, ao lado do <b>MiguelAngelus</b>, da <b>Secretaria</b>, do <b>Cast</b> e da <b>Mesa</b>.</p>
       <div class="creditos">
         <div class="credito"><img class="foto" src="img/foto-ana-clara.webp" alt="Ana Clara">
-          <div><span class="dica">Especialista em vídeos para redes sociais · inspirou o nome e o ícone</span><b>Ana Clara</b></div></div>
+          <div><span class="dica">Especialista em blogs e redes sociais · inspirou o nome e o ícone</span><b>Ana Clara</b></div></div>
         <div class="credito"><img class="foto" src="img/foto-marcio.webp" alt="Marcio">
           <div><span class="dica">Idealizou e desenvolveu o Clara Studio</span><b>Marcio Aurelio Rios Martins</b></div></div>
       </div>
@@ -76,8 +76,9 @@
         <button class="navb sub" data-aba="cenarios" data-de="animacao" title="Os lugares onde os bonequinhos ficam: carregar, ligar e desligar">🏞 Cenários</button>
         <button class="navb sub" data-aba="bonequinhos" data-de="animacao" title="Vídeo 3-D: os bonequinhos falando no cenário">🧊 3-D</button>
         <label class="dica" title="Coleção de bonequinhos: escolhida uma, os Bonequinhos e o 3-D só mostram os dela (um personagem pode estar em várias)" style="margin-left:10px">📚 <select id="colecaoSel"><option value="">Todos os bonequinhos</option></select></label>
-        
+
       </span>
+      <button class="navb" data-aba="paroquia" title="Compartilhar personagens, cenários, artes e cortes com a Pascom pela nuvem da paróquia (Google Drive)">☁ Paróquia</button>
     </nav>
     <span class="dir">
       <button id="btnComponentes" class="peq" title="O que o Clara Studio baixa só quando você quiser: FFmpeg, detector de rostos, Python, o Miguel e os cenários">📦 Componentes</button>
@@ -113,6 +114,24 @@
   </header>
   <div id="faixaAtualizar" hidden style="display:flex;gap:10px;align-items:center;justify-content:center;padding:8px 14px;background:#2b2140;border-bottom:1px solid #6b55a0"><span id="faixaAtualizarTexto"></span> <button type="button" id="btnAtualizar" class="pri">Atualizar agora</button> <button type="button" id="btnAtualizarDepois">Depois</button></div>
   <main>
+    <!-- (1.0.1) ☁ Paróquia: compartilhar pela nuvem da paróquia (paroquia.js, Motor\Paroquia.cs) -->
+    <section data-aba="paroquia" hidden>
+      <div class="pn par-topo">
+        <div class="rot">☁ Nuvem da paróquia <span id="parConta" class="dica"></span></div>
+        <p class="dica" style="margin:0 0 10px">Personagens, cenários, artes, cortes e imagens prontas passam de um computador da Pascom para outro pela <b>conta Google da paróquia</b> (pasta <i>MiguelAngelus › Studio</i> no Google Drive). Nada vai sozinho: você escolhe o que mandar e o que baixar. Ao baixar, o que havia aqui vai para a Lixeira.</p>
+        <div class="linha">
+          <button id="parConectar" class="prim">🔑 Entrar com a conta da paróquia</button>
+          <button id="parArquivo" title="O arquivo JSON do ID do cliente (Google Cloud), o mesmo do MiguelAngelus">📄 Escolher o arquivo do Google Cloud…</button>
+          <button id="parLer">⟳ Ler a nuvem de novo</button>
+          <button id="parDesconectar" class="peq">Desligar o acesso do Studio</button>
+        </div>
+        <p id="parSemCliente" class="dica" hidden>Neste computador não há MiguelAngelus, Secretaria nem Cast ligados à nuvem. Escolha o arquivo do Google Cloud (o mesmo ID do cliente do MiguelAngelus) e entre com a conta da paróquia.</p>
+        <div id="parAndamento" class="par-and" hidden><progress id="parBarra" max="100"></progress> <span id="parEstado" class="dica"></span></div>
+        <p id="parMsg" class="dica"></p>
+      </div>
+      <div id="parFiltros" class="par-filtros"></div>
+      <div id="parLista"></div>
+    </section>
     <section data-aba="cortes" hidden>
       <div class="ctgrade">
         <div class="pn ct-lado">
@@ -659,5 +678,6 @@
 <script src="edicao.js"></script>
 <script src="imagens.js"></script>
 <script src="tutuba.js"></script>
+<script src="paroquia.js"></script>
 </body>
 </html>

@@ -42,6 +42,8 @@ function peFicha() {
   const cria = p && !p.doPrograma && p.criacao;
   $('#peEdita').hidden = !cria;
   $('#peFolhasProg').hidden = !p || !!cria;
+  // (1.0.1) ☁ veio da nuvem da paróquia: pronto para usar, mas as folhas de criação ficaram no computador onde foi feito
+  $('#peFolhasProg').textContent = p && !p.doPrograma ? 'Personagem pronto (veio de outro computador: as folhas de criação ficaram lá).' : 'Personagem que veio com o programa.';
   // 🧊 3-D: os do programa (e os criados antes do 3-D) ganham o desenho 3-D por uma criação só dele
   $('#pe3dL').hidden = !p || !!cria;
   if (p && !cria) {
