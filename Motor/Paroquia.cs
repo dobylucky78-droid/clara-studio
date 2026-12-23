@@ -47,7 +47,7 @@ namespace MiguelAngelusStudio
 
         public static readonly string[] Tipos = { "personagens", "cenarios", "artes", "cortes", "imagens" };
         static readonly Dictionary<string, string> NomePasta = new()
-        { ["personagens"] = "Personagens", ["cenarios"] = "Cenarios", ["artes"] = "Artes", ["cortes"] = "Cortes", ["imagens"] = "Imagens" };
+        { ["personagens"] = "Personagens", ["cenarios"] = "Cenarios", ["artes"] = "Artes", ["cortes"] = "Cortes", ["imagens"] = "Imagens", ["infantil"] = "Infantil", ["tirinhas"] = "Tirinhas" };
         static readonly string[] ExtImagem = { ".png", ".jpg", ".jpeg" };
 
         static string PastaTmp => Path.Combine(Program.PastaDados, "paroquia-tmp");
@@ -713,6 +713,107 @@ namespace MiguelAngelusStudio
         }, fim);
 
         public static Task Ler(Action fim) => Trabalhar(async () => { Estado = "Lendo a nuvem da paróquia…"; await AtualizarLista(); return ""; }, fim);
+
+        // ------------------------------------------------------------------ (23/12/2026) 🧸 Publicar no site (área Infantil)
+        // O vídeo vai para "Studio/Infantil/<pedido>.mp4" e um pedido "<pedido>.json" (título, descrição, estado "pedido").
+        // O Clara Mídias (o computador ligado às redes) publica no YouTube marcado como "feito para crianças" e o Clara Press
+        // põe na área Infantil do site. Não entra na lista do ☁ Paróquia (não é um tipo de lá).
+        static string ArqInfantil => Path.Combine(Program.PastaDados, "infantil-enviados.json");
+        public static Dictionary<string, string> InfantilEnviados()
+        {
+            try { return File.Exists(ArqInfantil) ? JsonSerializer.Deserialize<Dictionary<string, string>>(File.ReadAllText(ArqInfantil)) ?? new() : new(); } catch { return new(); }
+        }
+        public static Task MandarInfantil(string video, string titulo, string descricao, Action fim) => Trabalhar(async () =>
+        {
+            if (!File.Exists(video)) throw new Exception("o vídeo não está mais na pasta");
+            titulo = (titulo ?? "").Trim(); descricao = (descricao ?? "").Trim();
+            if (titulo == "") throw new Exception("falta o título");
+            if (titulo.Length > 90) titulo = titulo[..90];
+            if (descricao.Length > 400) descricao = descricao[..400];
+            var pid = DateTime.Now.ToString("yyyyMMdd-HHmmss") + "-" + Guid.NewGuid().ToString("N")[..6];
+            var pasta = await PastaDo("infantil");
+            var ap = new Dictionary<string, string> { ["tipo"] = "infantil", ["pedido"] = pid, ["pc"] = Curto(Environment.MachineName) };
+            await Subir(pasta, null, pid + ".mp4", ap, video, "Mandando o vídeo");
+            // o pedido vai por último: o Clara Mídias só pega quando o vídeo já está inteiro na nuvem
+            var json = JsonSerializer.Serialize(new { id = pid, titulo, descricao, criado = DateTime.Now.ToString("yyyy-MM-ddTHH:mm:ss"), pc = Environment.MachineName, video = pid + ".mp4", arquivo = Path.GetFileName(video), estado = "pedido" },
+                new JsonSerializerOptions { WriteIndented = true });
+            var tmp = Path.Combine(Path.GetTempPath(), "clara-studio-" + pid + ".json");
+            File.WriteAllText(tmp, json, new UTF8Encoding(false));
+            try { await Subir(pasta, null, pid + ".json", ap, tmp, "Mandando o pedido"); } finally { try { File.Delete(tmp); } catch { } }
+            var env = InfantilEnviados(); env[Path.GetFileName(video)] = pid;
+            File.WriteAllText(ArqInfantil, JsonSerializer.Serialize(env, new JsonSerializerOptions { WriteIndented = true }));
+            Registro.Info($"🧸 infantil: mandado para o site \"{titulo}\" ({new FileInfo(video).Length / 1048576.0:0.0} MB, pedido {pid})");
+            return "🧸 Vídeo mandado. O Clara Mídias publica no YouTube (feito para crianças) e o Clara Press põe na área Infantil do site.";
+        }, fim);
+
+        // situação dos pedidos na nuvem (pedido → estado), para a lista da aba 🎭
+        public static async Task<Dictionary<string, string>> InfantilEstados()
+        {
+            var r = new Dictionary<string, string>();
+            if (!Conectado) return r;
+            var pasta = await PastaDo("infantil");
+            var d = await Json(() => new HttpRequestMessage(HttpMethod.Get, Api + "files?pageSize=1000&fields=files(id,name)&q=" + Uri.EscapeDataString($"'{pasta}' in parents and trashed=false and name contains '.json'")));
+            foreach (var f in d["files"]?.AsArray() ?? new JsonArray())
+                try
+                {
+                    var o = JsonNode.Parse(await (await Pedir(() => new HttpRequestMessage(HttpMethod.Get, Api + "files/" + (string)f["id"] + "?alt=media"))).Content.ReadAsStringAsync());
+                    var id = (string)o?["id"]; if (!string.IsNullOrEmpty(id)) r[id] = (string)o["estado"] ?? "";
+                }
+                catch { }
+            return r;
+        }
+
+        // ------------------------------------------------------------------ (23/12/2026) 📰 Tirinhas aprovadas → Studio/Tirinhas
+        // A imagem <aaaa-mm-dd>.jpg e a lista "tirinhas.json" (data, santo, título, arquivo, texto alternativo), que o Clara Press lê.
+        static async Task<string> AcharArquivo(string pasta, string nome)
+        {
+            var d = await Json(() => new HttpRequestMessage(HttpMethod.Get, Api + "files?fields=files(id)&q=" + Uri.EscapeDataString($"name='{Q(nome)}' and trashed=false and '{pasta}' in parents")));
+            var l = d["files"]?.AsArray(); return l != null && l.Count > 0 ? (string)l[0]["id"] : null;
+        }
+        static async Task MudarIndiceTirinhas(string pasta, Action<List<JsonObject>> mudar)
+        {
+            var id = await AcharArquivo(pasta, "tirinhas.json");
+            var lista = new List<JsonObject>();
+            if (id != null)
+                try
+                {
+                    var t = await (await Pedir(() => new HttpRequestMessage(HttpMethod.Get, Api + "files/" + id + "?alt=media"))).Content.ReadAsStringAsync();
+                    foreach (var x in JsonNode.Parse(t)?["lista"]?.AsArray() ?? new JsonArray()) if (x is JsonObject o) lista.Add((JsonObject)JsonNode.Parse(o.ToJsonString()));
+                }
+                catch (Exception e) { Registro.Info("📰 lista das tirinhas ilegível, refeita: " + e.Message); }
+            mudar(lista);
+            var corte = DateTime.Today.AddDays(-400).ToString("yyyy-MM-dd");
+            lista = lista.Where(x => string.CompareOrdinal((string)x["data"] ?? "", corte) >= 0).OrderBy(x => (string)x["data"]).ToList();
+            var json = new JsonObject { ["gerado"] = DateTime.Now.ToString("yyyy-MM-ddTHH:mm:ss"), ["lista"] = new JsonArray(lista.Select(x => (JsonNode)x).ToArray()) }.ToJsonString(new JsonSerializerOptions { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping });
+            var tmp = Path.Combine(Path.GetTempPath(), "clara-tirinhas-" + Guid.NewGuid().ToString("N")[..6] + ".json");
+            File.WriteAllText(tmp, json, new UTF8Encoding(false));
+            try { await Subir(pasta, id, "tirinhas.json", new Dictionary<string, string> { ["tipo"] = "tirinhas", ["pc"] = Curto(Environment.MachineName) }, tmp, "Atualizando a lista das tirinhas"); }
+            finally { try { File.Delete(tmp); } catch { } }
+        }
+        public static Task MandarTirinha(DateTime dia, string jpg, string santo, string titulo, string alt, Action fim) => Trabalhar(async () =>
+        {
+            var data = dia.ToString("yyyy-MM-dd"); var nome = data + ".jpg";
+            var pasta = await PastaDo("tirinhas");
+            var ja = await AcharArquivo(pasta, nome);
+            await Subir(pasta, ja, nome, new Dictionary<string, string> { ["tipo"] = "tirinha", ["data"] = data, ["pc"] = Curto(Environment.MachineName) }, jpg, "Mandando a tirinha");
+            await MudarIndiceTirinhas(pasta, l =>
+            {
+                l.RemoveAll(x => (string)x["data"] == data);
+                l.Add(new JsonObject { ["data"] = data, ["santo"] = santo, ["titulo"] = titulo, ["arquivo"] = nome, ["alt"] = alt, ["aprovada"] = DateTime.Now.ToString("yyyy-MM-ddTHH:mm:ss"), ["pc"] = Environment.MachineName });
+            });
+            Registro.Info($"📰 tirinha aprovada e mandada: {data} {santo}");
+            return $"✅ Aprovada: a tirinha de {dia:dd/MM} ({santo}) já está na nuvem; o Clara Press põe no site no dia.";
+        }, fim);
+        public static Task TirarTirinha(DateTime dia, Action fim) => Trabalhar(async () =>
+        {
+            var data = dia.ToString("yyyy-MM-dd");
+            var pasta = await PastaDo("tirinhas");
+            await MudarIndiceTirinhas(pasta, l => l.RemoveAll(x => (string)x["data"] == data));
+            var id = await AcharArquivo(pasta, data + ".jpg");
+            if (id != null) await Pedir(() => new HttpRequestMessage(HttpMethod.Patch, Api + "files/" + id) { Content = new StringContent("{\"trashed\":true}", Encoding.UTF8, "application/json") });
+            Registro.Info($"📰 tirinha tirada da nuvem: {data}");
+            return $"↩ A tirinha de {dia:dd/MM} saiu da nuvem (o Clara Press tira do site na próxima leitura).";
+        }, fim);
 
         static async Task Trabalhar(Func<Task<string>> tarefa, Action fim)
         {

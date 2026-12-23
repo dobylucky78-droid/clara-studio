@@ -78,6 +78,7 @@
         <label class="dica" title="Coleção de bonequinhos: escolhida uma, os Bonequinhos e o 3-D só mostram os dela (um personagem pode estar em várias)" style="margin-left:10px">📚 <select id="colecaoSel"><option value="">Todos os bonequinhos</option></select></label>
 
       </span>
+      <button class="navb" data-aba="tirinhas" title="Tirinhas do santo do dia com os bonequinhos: desenha sozinho, você aprova com um clique e o Clara Press põe no site">📰 Tirinhas</button>
       <button class="navb" data-aba="paroquia" title="Compartilhar personagens, cenários, artes e cortes com a Pascom pela nuvem da paróquia (Google Drive)">☁ Paróquia</button>
     </nav>
     <span class="dir">
@@ -115,6 +116,35 @@
   <div id="faixaAtualizar" hidden style="display:flex;gap:10px;align-items:center;justify-content:center;padding:8px 14px;background:#2b2140;border-bottom:1px solid #6b55a0"><span id="faixaAtualizarTexto"></span> <button type="button" id="btnAtualizar" class="pri">Atualizar agora</button> <button type="button" id="btnAtualizarDepois">Depois</button></div>
   <main>
     <!-- (1.0.1) ☁ Paróquia: compartilhar pela nuvem da paróquia (paroquia.js, Motor\Paroquia.cs) -->
+    <!-- (23/12/2026) 📰 Tirinhas do santo do dia (tirinhas.js, Motor\Tirinhas.cs) -->
+    <section data-aba="tirinhas" hidden>
+      <div class="pn">
+        <div class="rot">📰 Tirinhas do santo do dia</div>
+        <p class="dica" style="margin:0 0 10px">Cada dia que tem história no banco vira uma tirinha de 3 quadros com os bonequinhos e os cenários do Studio. <b>Nada vai ao ar sozinho:</b> confira o desenho e clique em <b>✅ Aprovar</b>. A tirinha vai pela nuvem da paróquia e o <b>Clara Press</b> mostra no site, na área Infantil, no dia dela. As histórias que vêm com o programa são rascunhos: peça ao padre para revisar e marque "revisada".</p>
+        <div class="linha">
+          <button id="tiDesenharSemana" class="prim">🎨 Desenhar os próximos 7 dias</button>
+          <button id="tiPasta" class="peq">📂 Abrir a pasta das tirinhas</button>
+        </div>
+        <p id="tiEstado" class="dica" style="margin-top:8px"></p>
+      </div>
+      <div id="tiLista" class="ti-lista"></div>
+      <dialog id="dlgTiEditar" class="dlg-ia ti-editar">
+        <h3 style="margin-top:0" id="tiEdTitulo">📝 História do dia</h3>
+        <div class="ti-ed-topo">
+          <label class="dica">Santo ou festa <input id="tiEdSanto" maxlength="60"></label>
+          <label class="dica">Título da tirinha <input id="tiEdTitulo2" maxlength="60"></label>
+          <label class="dica ti-rev"><input type="checkbox" id="tiEdRevisado" style="width:auto;min-height:0"> Revisada (pelo padre ou pela Pascom)</label>
+        </div>
+        <div id="tiEdQuadros"></div>
+        <p class="dica">Escreva com as próprias palavras, curtinho, para crianças. Não copie textos de livros ou sites (direitos autorais) e não use nome nem foto de criança de verdade.</p>
+        <p class="dica" id="tiEdErro" style="color:#e08a7a"></p>
+        <div class="linha" style="justify-content:space-between">
+          <button id="tiEdOriginal" class="peq" hidden>↩ Voltar ao texto original</button>
+          <span class="linha" style="gap:8px"><button id="tiEdCancelar" class="peq">Cancelar</button><button id="tiEdSalvar" class="prim">💾 Guardar e desenhar</button></span>
+        </div>
+      </dialog>
+      <dialog id="dlgTiVer" class="ti-ver"><img id="tiVerImg" alt=""><div style="text-align:right;margin-top:8px"><button class="peq" id="tiVerFechar">Fechar</button></div></dialog>
+    </section>
     <section data-aba="paroquia" hidden>
       <div class="pn par-topo">
         <div class="rot">☁ Nuvem da paróquia <span id="parConta" class="dica"></span></div>
@@ -341,6 +371,18 @@
             <div class="linha" style="gap:8px;margin-top:12px;justify-content:flex-end">
               <button id="bqApCancelar" class="peq">Cancelar</button>
               <button id="bqApOk" class="peq ct-perigo">🗑 Apagar</button>
+            </div>
+          </dialog>
+          <dialog id="dlgBqInfantil" class="ct-apagar">
+            <h3 style="margin:0 0 8px">🧸 Publicar no site (área Infantil)</h3>
+            <p class="dica" style="margin:0 0 8px" id="bqInfVideo"></p>
+            <label class="dica">Título <input id="bqInfTitulo" maxlength="90" style="width:100%"></label>
+            <label class="dica" style="display:block;margin-top:8px">Para os pais (curto, opcional) <textarea id="bqInfDesc" maxlength="400" rows="3" style="width:100%"></textarea></label>
+            <p class="dica" style="margin:8px 0 0">O vídeo vai pela nuvem da paróquia. O Clara Mídias publica no canal do YouTube, <b>público e marcado como "feito para crianças"</b> (sem comentários), e o Clara Press põe na área Infantil do site. Só personagens: nunca foto ou nome de criança de verdade.</p>
+            <p class="dica" id="bqInfErro" style="color:#e08a7a;margin:6px 0 0"></p>
+            <div class="linha" style="gap:8px;margin-top:12px;justify-content:flex-end">
+              <button id="bqInfCancelar" class="peq">Cancelar</button>
+              <button id="bqInfOk" class="peq">🧸 Publicar no site</button>
             </div>
           </dialog>
           <div id="bqVideos" class="ct-videos"></div>
@@ -679,5 +721,6 @@
 <script src="imagens.js"></script>
 <script src="tutuba.js"></script>
 <script src="paroquia.js"></script>
+  <script src="tirinhas.js"></script>
 </body>
 </html>

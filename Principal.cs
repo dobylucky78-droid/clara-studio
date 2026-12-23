@@ -288,15 +288,36 @@ namespace MiguelAngelusStudio
 
         static void AbrirPasta(string p) { try { Directory.CreateDirectory(p); System.Diagnostics.Process.Start("explorer.exe", "\"" + p + "\""); } catch (Exception ex) { Registro.Erro("abrir pasta", ex); } }
 
+        // ---------- aba 📰 Tirinhas (23/12/2026) ----------
+        string tiEstado = ""; volatile bool tiDesenhando;
+        void EnviarTi() => Enviar(new { tipo = "tiLista", dias = Tirinhas.Lista(14), estado = tiEstado, ocupado = tiDesenhando || Paroquia.Ocupado, conectado = Paroquia.Conectado, pasta = Tirinhas.Pasta });
+        void TiDesenhar(DateTime[] datas)
+        {
+            if (tiDesenhando) return;
+            if (datas.Length == 0) { tiEstado = "Nenhum dos próximos 7 dias tem história no banco: escreva uma em 📝 Escrever."; EnviarTi(); return; }
+            tiDesenhando = true; tiEstado = "🎨 Desenhando…"; EnviarTi();
+            System.Threading.Tasks.Task.Run(() =>
+            {
+                int ok = 0; var erros = new List<string>();
+                foreach (var d in datas)
+                {
+                    try { Tirinhas.Desenhar(d); ok++; Na(() => { tiEstado = $"🎨 Desenhando… {ok} de {datas.Length}"; EnviarTi(); }); }
+                    catch (Exception ex) { erros.Add($"{d:dd/MM}: {ex.Message}"); Registro.Erro("tirinha " + d.ToString("dd/MM"), ex); }
+                }
+                Na(() => { tiDesenhando = false; tiEstado = (ok > 0 ? $"🎨 {ok} tirinha(s) desenhada(s). Confira e clique em ✅ Aprovar nas que podem ir ao ar." : "") + (erros.Count > 0 ? " ⚠ " + string.Join("; ", erros) : ""); EnviarTi(); });
+            });
+        }
+
         // ---------- aba 🎭 Bonequinhos ----------
         void EnviarBqLista()
         {
             var vids = new List<object>();
+            var enviadosInf = Paroquia.InfantilEnviados();   // (23/12/2026) 🧸 os que já foram para o site
             try
             {
                 if (Directory.Exists(PastaBonequinhos))
                     foreach (var f in Directory.GetFiles(PastaBonequinhos, "*.mp4").Where(x => !x.EndsWith(".parcial.mp4")).OrderByDescending(File.GetLastWriteTime))
-                        vids.Add(new { nome = Path.GetFileName(f), quando = File.GetLastWriteTime(f).ToString("dd/MM HH:mm"), tamanho = Tam(f) });
+                        vids.Add(new { nome = Path.GetFileName(f), quando = File.GetLastWriteTime(f).ToString("dd/MM HH:mm"), tamanho = Tam(f), infantil = enviadosInf.GetValueOrDefault(Path.GetFileName(f)) ?? "" });
             }
             catch (Exception ex) { Registro.Erro("lista de bonequinhos", ex); }
             Enviar(new
@@ -1099,6 +1120,88 @@ namespace MiguelAngelusStudio
                         if (f != null) System.Diagnostics.Process.Start("explorer.exe", "/select,\"" + f + "\"");
                         break;
                     }
+                case "bqInfantil":
+                    {
+                        // (23/12/2026) 🧸 Publicar no site: o vídeo vai pela nuvem para o Clara Mídias (YouTube "feito para crianças") e o Press
+                        var f = NaPasta(Txt("nome"), PastaBonequinhos);
+                        if (f == null) { Enviar(new { tipo = "bqInfantilFeito", erro = "o vídeo não está mais na pasta" }); break; }
+                        if (!Paroquia.Conectado) { Enviar(new { tipo = "bqInfantilFeito", erro = "este computador não está ligado à nuvem da paróquia (aba ☁ Paróquia › Conectar)" }); break; }
+                        _ = Paroquia.MandarInfantil(f, Txt("titulo"), Txt("descricao"), () => Na(() => { Enviar(new { tipo = "bqInfantilFeito", ok = Paroquia.UltimoOk, erro = Paroquia.UltimoErro }); EnviarBqLista(); }));
+                        Enviar(new { tipo = "bqInfantilFeito", andando = true });
+                        break;
+                    }
+                // (23/12/2026) 📰 Tirinhas do santo do dia
+                case "tiLista": EnviarTi(); break;
+                case "tiHistoria":
+                    {
+                        var h = Tirinhas.Banco().FirstOrDefault(x => x.Dia == Txt("dia"));
+                        Enviar(new { tipo = "tiHistoria", dia = Txt("dia"), historia = h == null ? (object)null : Tirinhas.ParaTela(h), original = Tirinhas.DoPrograma().Any(x => x.Dia == Txt("dia")), editada = Tirinhas.Editada(Txt("dia") ?? ""),
+                            personagens = Bonequinhos.Pacotes().Select(p => new { id = p.Id, nome = p.Nome, poses = Bonequinhos.Poses(p) }),
+                            cenarios = Bonequinhos.Cenarios(true).Select(c => new { id = c.Id, nome = c.Nome }) });
+                        break;
+                    }
+                case "tiSalvar":
+                    try
+                    {
+                        var h = JsonSerializer.Deserialize<Tirinhas.Historia>(m.GetProperty("historia").GetRawText(), new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+                        Tirinhas.Salvar(h); tiEstado = "💾 História guardada" + (Txt("data") != null ? "; desenhando…" : ".");
+                        if (DateTime.TryParse(Txt("data"), out var dd)) { TiDesenhar(new[] { dd }); break; }
+                    }
+                    catch (Exception ex) { tiEstado = "⚠ " + ex.Message; }
+                    EnviarTi();
+                    break;
+                case "tiOriginal": Tirinhas.VoltarAoOriginal(Txt("dia") ?? ""); tiEstado = "↩ Voltou ao texto que vem com o programa."; EnviarTi(); break;
+                case "tiDesenhar":
+                    {
+                        var datas = Txt("data") is string ds && DateTime.TryParse(ds, out var d1) ? new[] { d1 }
+                            : Enumerable.Range(0, 7).Select(i => DateTime.Today.AddDays(i)).Where(d => Tirinhas.Do(d) != null).ToArray();
+                        TiDesenhar(datas);
+                        break;
+                    }
+                case "tiAprovar":
+                case "tiDesaprovar":
+                    {
+                        if (!DateTime.TryParse(Txt("data"), out var d)) break;
+                        if (!Paroquia.Conectado) { tiEstado = "⚠ este computador não está ligado à nuvem da paróquia (aba ☁ Paróquia › Entrar)"; EnviarTi(); break; }
+                        var aprovar = Txt("tipo") == "tiAprovar";
+                        if (aprovar)
+                        {
+                            var h = Tirinhas.Do(d); var s = Tirinhas.Situacoes().GetValueOrDefault(d.ToString("yyyy-MM-dd"));
+                            if (h == null || s == null || s.Desenho != Tirinhas.Assinatura(h, d) || !File.Exists(Tirinhas.ArqDesenho(d))) { tiEstado = "⚠ a história mudou depois do desenho: desenhe de novo e confira antes de aprovar"; EnviarTi(); break; }
+                            string jpg;
+                            try { jpg = Tirinhas.Jpg(d); } catch (Exception ex) { tiEstado = "⚠ " + ex.Message; EnviarTi(); break; }
+                            tiEstado = "☁ Mandando a tirinha…"; EnviarTi();
+                            _ = Paroquia.MandarTirinha(d, jpg, h.Santo, h.Titulo, Tirinhas.TextoAlt(h), () => Na(() =>
+                            {
+                                try { File.Delete(jpg); } catch { }
+                                if (Paroquia.UltimoErro == "") Tirinhas.Mudar(d, x => { x.Aprovada = true; x.Enviada = DateTime.Now.ToString("dd/MM HH:mm"); });
+                                tiEstado = Paroquia.UltimoErro != "" ? "⚠ " + Paroquia.UltimoErro : Paroquia.UltimoOk; EnviarTi();
+                            }));
+                        }
+                        else
+                        {
+                            tiEstado = "☁ Tirando da nuvem…"; EnviarTi();
+                            _ = Paroquia.TirarTirinha(d, () => Na(() =>
+                            {
+                                if (Paroquia.UltimoErro == "") Tirinhas.Mudar(d, x => { x.Aprovada = false; x.Enviada = ""; });
+                                tiEstado = Paroquia.UltimoErro != "" ? "⚠ " + Paroquia.UltimoErro : Paroquia.UltimoOk; EnviarTi();
+                            }));
+                        }
+                        break;
+                    }
+                case "tiPasta": AbrirPasta(Tirinhas.Pasta); break;
+                case "bqInfantilEstados":
+                    System.Threading.Tasks.Task.Run(async () =>
+                    {
+                        try
+                        {
+                            var est = await Paroquia.InfantilEstados();
+                            var porNome = Paroquia.InfantilEnviados().ToDictionary(kv => kv.Key, kv => est.GetValueOrDefault(kv.Value) ?? "");
+                            Na(() => Enviar(new { tipo = "bqInfantilEstados", estados = porNome }));
+                        }
+                        catch (Exception ex) { Registro.Info("🧸 estados: " + ex.Message); }
+                    });
+                    break;
                 case "bqMostrar":
                     {
                         var f = NaPasta(Txt("nome"), PastaBonequinhos);

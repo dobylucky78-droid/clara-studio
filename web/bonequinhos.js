@@ -358,6 +358,7 @@ function bqDesenharLista() {
       <button class="ct-item${v.nome === Bq.aberta ? ' sel' : ''}" data-ver="${esc(v.nome)}"><b>${esc(v.nome.replace(/\.mp4$/i, ''))}</b><span class="dica">${esc(v.quando)} · ${ctMb(v.tamanho)}</span></button>
       <button class="peq" data-editar="${esc(v.nome)}" title="Abrir na 🎞 Edição (cortar, juntar com outros vídeos, música…)">✏</button>
       <button class="peq" data-mostrar="${esc(v.nome)}" title="Mostrar o arquivo na pasta (para mandar pelo WhatsApp, publicar…)">📂</button>
+      <button class="peq${v.infantil ? ' bq-inf-ok' : ''}" data-infantil="${esc(v.nome)}" title="${v.infantil ? esc('Já mandado para o site: ' + bqInfEstado(v.nome)) : 'Publicar no site, na área Infantil (YouTube feito para crianças)'}">🧸${v.infantil ? ' ✓' : ''}</button>
     </div>`).join('') : '<p class="dica">Os vídeos feitos aqui aparecem nesta lista (pasta Vídeos\\Clara Studio\\Bonequinhos).</p>';
   $$('#bqVideos [data-marca]').forEach(c => c.onchange = () => { c.checked ? Bq.marcados.add(c.dataset.marca) : Bq.marcados.delete(c.dataset.marca); bqDesenharLista(); });
   // marcando: clicar no vídeo também marca/desmarca
@@ -366,6 +367,7 @@ function bqDesenharLista() {
     const n = b.dataset.ver; Bq.marcados.has(n) ? Bq.marcados.delete(n) : Bq.marcados.add(n); bqDesenharLista();
   });
   $$('#bqVideos [data-mostrar]').forEach(b => b.onclick = () => enviar({ tipo: 'bqMostrar', nome: b.dataset.mostrar }));
+  $$('#bqVideos [data-infantil]').forEach(b => b.onclick = () => bqInfAbrir(b.dataset.infantil));
   $$('#bqVideos [data-editar]').forEach(b => b.onclick = () => edEditar('bq', b.dataset.editar));
 }
 
@@ -525,3 +527,33 @@ bqVozUI();
 bqResumo();
 try { if (localStorage.getItem('bqModo') === 'conv') $('#bqModoConv').checked = true; } catch { }
 bqModoUI();
+
+// ---------------------------------------------------------------- (23/12/2026) 🧸 Publicar no site (área Infantil)
+const BqInf = { nome: '', estados: {} };
+const BQ_INF_NOMES = { pedido: 'esperando o Clara Mídias', 'na fila': 'na fila do YouTube', publicado: 'no ar ✓', erro: 'não deu (veja a fila do Clara Mídias)', cancelado: 'cancelado no Clara Mídias' };
+function bqInfEstado(nome) { const e = BqInf.estados[nome]; return e === undefined ? 'mandado' : (BQ_INF_NOMES[e] || e || 'mandado'); }
+function bqInfAbrir(nome) {
+  const v = Bq.videos.find(x => x.nome === nome); if (!v) return;
+  BqInf.nome = nome;
+  $('#bqInfVideo').textContent = nome + (v.infantil ? ' — já foi mandado uma vez (' + bqInfEstado(nome) + '); mandar de novo cria outro vídeo no YouTube.' : '');
+  $('#bqInfTitulo').value = nome.replace(/\.mp4$/i, '').replace(/[_-]+/g, ' ').replace(/\s+\d{8}.*$/, '').trim();
+  $('#bqInfDesc').value = ''; $('#bqInfErro').textContent = ''; $('#bqInfOk').disabled = false;
+  $('#dlgBqInfantil').showModal(); $('#bqInfTitulo').select();
+}
+$('#bqInfCancelar').onclick = () => $('#dlgBqInfantil').close();
+$('#bqInfOk').onclick = () => {
+  const titulo = $('#bqInfTitulo').value.trim();
+  if (!titulo) { $('#bqInfErro').textContent = 'Falta o título.'; return; }
+  $('#bqInfOk').disabled = true; $('#bqInfErro').textContent = '';
+  enviar({ tipo: 'bqInfantil', nome: BqInf.nome, titulo, descricao: $('#bqInfDesc').value.trim() });
+};
+document.querySelector('header nav [data-aba="bonequinhos"]')?.addEventListener('click', () => enviar({ tipo: 'bqInfantilEstados' }));
+window.chrome?.webview?.addEventListener('message', e => {
+  const m = e.data;
+  if (m?.tipo === 'bqInfantilFeito') {
+    if (m.andando) { $('#bqInfErro').style.color = ''; $('#bqInfErro').textContent = 'Mandando o vídeo para a nuvem… (pode fechar esta janela)'; return; }
+    $('#bqInfOk').disabled = false;
+    if (m.erro) { $('#bqInfErro').style.color = '#e08a7a'; $('#bqInfErro').textContent = '⚠ ' + m.erro; if (!$('#dlgBqInfantil').open) bqEstado('⚠ ' + m.erro, false); }
+    else { $('#dlgBqInfantil').close(); bqEstado(m.ok || '🧸 Mandado.', false); enviar({ tipo: 'bqInfantilEstados' }); }
+  } else if (m?.tipo === 'bqInfantilEstados') { BqInf.estados = m.estados || {}; bqDesenharLista(); }
+});

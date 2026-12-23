@@ -408,3 +408,23 @@ section[data-aba="paroquia"]{padding:16px;max-width:1100px;margin:0 auto;display
 .par-acoes{display:flex;gap:6px;justify-content:flex-end}
 .par-tirar{opacity:.7}
 .par-vazio{text-align:center;padding:30px}
+/* (23/12/2026) 📰 Tirinhas do santo do dia */
+.ti-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:12px;margin-top:12px}
+.ti-card{display:flex;gap:12px;background:var(--pn);border:1px solid var(--bd);border-radius:14px;padding:10px}
+.ti-card.ok{border-color:var(--ok)}.ti-card.nv{border-color:var(--ac)}.ti-card.av{border-color:var(--av)}
+.ti-mini{flex:0 0 96px;height:242px;border-radius:8px;background:var(--pn2);display:grid;place-items:center;overflow:hidden;font-size:34px}
+.ti-mini img{width:96px;height:242px;object-fit:cover;object-position:top;cursor:zoom-in}
+.ti-info{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ti-santo{font-size:16px;font-weight:700;color:var(--dourado)}
+.ti-sit{font-size:12px;margin-top:4px}
+.ti-card.ok .ti-sit{color:var(--ok)}.ti-card.av .ti-sit{color:var(--av)}.ti-card.nv .ti-sit{color:var(--ac)}
+.ti-acoes{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.ti-editar{width:min(820px,94vw);max-height:92vh;overflow:auto}
+.ti-ed-topo{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;margin-bottom:10px}
+.ti-ed-topo label,.ti-q label{display:flex;flex-direction:column;gap:3px}
+.ti-rev{flex-direction:row!important;align-items:center;gap:8px!important;grid-column:1/-1}
+.ti-q{border:1px solid var(--bd);border-radius:12px;padding:8px 12px 12px;margin:0 0 10px;display:flex;flex-direction:column;gap:6px}
+.ti-q legend{font-size:12px;color:var(--su);padding:0 6px}
+.ti-q-linha{display:grid;grid-template-columns:1.3fr 1fr 1.3fr 1fr;gap:8px}
+.ti-ver{max-width:96vw;max-height:96vh;background:var(--pn);border:1px solid var(--bd);border-radius:14px;color:var(--tx)}
+.ti-ver img{display:block;max-height:84vh;max-width:90vw}

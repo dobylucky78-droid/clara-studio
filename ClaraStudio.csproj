@@ -21,7 +21,7 @@
     <RootNamespace>MiguelAngelusStudio</RootNamespace>
     <ApplicationIcon>..\marca\icone.ico</ApplicationIcon>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
-    <Version>1.0.1</Version>
+    <Version>1.0.2</Version>
     <Product>Clara Studio</Product>
     <Description>Clara Studio — vídeos e animações da Pascom (série MiguelAngelus)</Description>
     <Copyright>Copyright (c) 2026 Marcio Aurelio Rios Martins — licença MIT</Copyright>
@@ -61,5 +61,7 @@
     <Content Include="kit-cenario\**\*" CopyToOutputDirectory="PreserveNewest" />
     <!-- 🤖 conector de IA: o repassador MCP que vai dentro da extensão do app Claude -->
     <Content Include="ia\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <!-- (23/12/2026) 📰 tirinhas do santo do dia: o banco de histórias que vem com o programa -->
+    <Content Include="tirinhas\**\*" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>
