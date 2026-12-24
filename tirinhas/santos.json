@@ -4,103 +4,103 @@
     { "cenario": "igreja", "narra": "", "quem": "berthier", "pose": "explicando", "fala": "Hoje a Igreja celebra Maria, Mãe de Deus. Ela é mãe de Jesus e nossa mãe também.", "junto": "pedrinho", "poseJunto": "" },
     { "cenario": "igreja", "narra": "", "quem": "berthier", "pose": "rezando", "fala": "E é o Dia Mundial da Paz: vamos começar o ano pedindo paz para o mundo.", "junto": "pedrinho", "poseJunto": "rezando" } ] },
   { "dia": "01-02", "santo": "São Basílio e São Gregório", "titulo": "Dois grandes amigos", "revisado": false, "quadros": [
-    { "cenario": "catequese", "narra": "Hoje são dois santos ao mesmo tempo!", "quem": "vovo", "pose": "apontando", "fala": "Basílio e Gregório estudaram juntos e ficaram amigos para sempre.", "junto": "pedrinho", "poseJunto": "" },
-    { "cenario": "catequese", "narra": "", "quem": "vovo", "pose": "", "fala": "Os dois viraram bispos. Basílio construiu um lugar para cuidar dos doentes e dos pobres.", "junto": "pedrinho", "poseJunto": "" },
-    { "cenario": "catequese", "narra": "", "quem": "pedrinho", "pose": "alegre", "fala": "Amigo de verdade ajuda o outro a ficar perto de Deus!", "junto": "vovo", "poseJunto": "rindo" } ] },
+    { "cenario": "catequese", "narra": "Hoje são dois santos ao mesmo tempo!", "quem": "vovo", "pose": "apontando", "fala": "Basílio e Gregório estudaram juntos e ficaram amigos para sempre.", "junto": "miguel_o_coroinha", "poseJunto": "" },
+    { "cenario": "catequese", "narra": "", "quem": "vovo", "pose": "", "fala": "Os dois viraram bispos. Basílio construiu um lugar para cuidar dos doentes e dos pobres.", "junto": "miguel_o_coroinha", "poseJunto": "" },
+    { "cenario": "catequese", "narra": "", "quem": "miguel_o_coroinha", "pose": "alegre", "fala": "Amigo de verdade ajuda o outro a ficar perto de Deus!", "junto": "vovo", "poseJunto": "rindo" } ] },
   { "dia": "01-03", "santo": "Santíssimo Nome de Jesus", "titulo": "Um nome que salva", "revisado": false, "quadros": [
     { "cenario": "catequese", "narra": "", "quem": "berthier", "pose": "explicando", "fala": "Você sabe o que quer dizer o nome Jesus?", "junto": "pedrinho", "poseJunto": "" },
     { "cenario": "catequese", "narra": "", "quem": "pedrinho", "pose": "", "fala": "Não sei, padre. O que é?", "junto": "berthier", "poseJunto": "" },
     { "cenario": "catequese", "narra": "", "quem": "berthier", "pose": "abencoando", "fala": "Quer dizer \"Deus salva\". Por isso falamos o nome de Jesus com carinho e respeito.", "junto": "pedrinho", "poseJunto": "rezando" } ] },
   { "dia": "01-06", "santo": "Santos Reis", "titulo": "A estrela dos Magos", "revisado": false, "quadros": [
-    { "cenario": "belem", "narra": "Uns sábios do Oriente viram uma estrela diferente no céu.", "quem": "vovo", "pose": "apontando", "fala": "Eles seguiram a estrela até encontrar o Menino Jesus!", "junto": "pedrinho", "poseJunto": "" },
-    { "cenario": "belem", "narra": "", "quem": "pedrinho", "pose": "", "fala": "E levaram presente para ele?", "junto": "vovo", "poseJunto": "" },
-    { "cenario": "belem", "narra": "", "quem": "vovo", "pose": "rindo", "fala": "Ouro, incenso e mirra! E no Brasil a Folia de Reis canta essa história de casa em casa.", "junto": "pedrinho", "poseJunto": "alegre" } ] },
+    { "cenario": "belem", "narra": "Uns sábios do Oriente viram uma estrela diferente no céu.", "quem": "vovo", "pose": "apontando", "fala": "Eles seguiram a estrela até encontrar o Menino Jesus!", "junto": "miguel_o_coroinha", "poseJunto": "" },
+    { "cenario": "belem", "narra": "", "quem": "miguel_o_coroinha", "pose": "", "fala": "E levaram presente para ele?", "junto": "vovo", "poseJunto": "" },
+    { "cenario": "belem", "narra": "", "quem": "vovo", "pose": "rindo", "fala": "Ouro, incenso e mirra! E no Brasil a Folia de Reis canta essa história de casa em casa.", "junto": "miguel_o_coroinha", "poseJunto": "alegre" } ] },
   { "dia": "01-17", "santo": "Santo Antão", "titulo": "O pai dos monges", "revisado": false, "quadros": [
     { "cenario": "campo", "narra": "Há muito tempo, no Egito, vivia um moço chamado Antão.", "quem": "vovo", "pose": "", "fala": "Ele ouviu o Evangelho, deu o que tinha aos pobres e foi rezar no deserto.", "junto": "pedrinho", "poseJunto": "" },
     { "cenario": "campo", "narra": "", "quem": "pedrinho", "pose": "", "fala": "Sozinho no deserto?", "junto": "vovo", "poseJunto": "" },
     { "cenario": "campo", "narra": "", "quem": "vovo", "pose": "apontando", "fala": "Muita gente foi aprender com ele a rezar. Por isso é chamado de pai dos monges.", "junto": "pedrinho", "poseJunto": "" } ] },
   { "dia": "01-20", "santo": "São Sebastião", "titulo": "Soldado de Jesus", "revisado": false, "quadros": [
-    { "cenario": "procissao", "narra": "Hoje tem festa e procissão em muitas cidades!", "quem": "berthier", "pose": "explicando", "fala": "São Sebastião era soldado em Roma e cristão de coração.", "junto": "pedrinho", "poseJunto": "" },
-    { "cenario": "procissao", "narra": "", "quem": "berthier", "pose": "", "fala": "Ele animava os cristãos presos e não deixou de seguir Jesus, mesmo correndo perigo.", "junto": "pedrinho", "poseJunto": "" },
-    { "cenario": "procissao", "narra": "", "quem": "pedrinho", "pose": "alegre", "fala": "Ele é o padroeiro do Rio de Janeiro, né?", "junto": "berthier", "poseJunto": "abencoando" } ] },
+    { "cenario": "procissao", "narra": "Hoje tem festa e procissão em muitas cidades!", "quem": "berthier", "pose": "explicando", "fala": "São Sebastião era soldado em Roma e cristão de coração.", "junto": "miguel_o_coroinha", "poseJunto": "" },
+    { "cenario": "procissao", "narra": "", "quem": "berthier", "pose": "", "fala": "Ele animava os cristãos presos e não deixou de seguir Jesus, mesmo correndo perigo.", "junto": "miguel_o_coroinha", "poseJunto": "" },
+    { "cenario": "procissao", "narra": "", "quem": "miguel_o_coroinha", "pose": "alegre", "fala": "Ele é o padroeiro do Rio de Janeiro, né?", "junto": "berthier", "poseJunto": "abencoando" } ] },
   { "dia": "01-21", "santo": "Santa Inês", "titulo": "Coragem de menina", "revisado": false, "quadros": [
     { "cenario": "igreja", "narra": "Santa Inês viveu em Roma, há muitos séculos.", "quem": "vovo", "pose": "", "fala": "Ainda menina, ela decidiu pertencer só a Jesus.", "junto": "pedrinho", "poseJunto": "" },
     { "cenario": "igreja", "narra": "", "quem": "pedrinho", "pose": "", "fala": "E ela não teve medo?", "junto": "vovo", "poseJunto": "" },
     { "cenario": "igreja", "narra": "", "quem": "vovo", "pose": "apontando", "fala": "Teve coragem e foi fiel até o fim. O cordeirinho das imagens lembra a sua pureza.", "junto": "pedrinho", "poseJunto": "rezando" } ] },
   { "dia": "01-24", "santo": "São Francisco de Sales", "titulo": "O santo dos folhetos", "revisado": false, "quadros": [
-    { "cenario": "paroquia", "narra": "Hoje é dia do padroeiro dos jornalistas e comunicadores!", "quem": "berthier", "pose": "explicando", "fala": "Francisco de Sales era bispo e queria falar de Deus para todo mundo.", "junto": "pedrinho", "poseJunto": "" },
-    { "cenario": "paroquia", "narra": "", "quem": "berthier", "pose": "", "fala": "Quando o povo não vinha ouvi-lo, ele escrevia folhetos e passava por baixo das portas!", "junto": "pedrinho", "poseJunto": "" },
-    { "cenario": "paroquia", "narra": "", "quem": "pedrinho", "pose": "alegre", "fala": "Igual à Pascom, que leva a mensagem pelo celular!", "junto": "berthier", "poseJunto": "acenando" } ] },
+    { "cenario": "paroquia", "narra": "Hoje é dia do padroeiro dos jornalistas e comunicadores!", "quem": "berthier", "pose": "explicando", "fala": "Francisco de Sales era bispo e queria falar de Deus para todo mundo.", "junto": "miguel_o_coroinha", "poseJunto": "" },
+    { "cenario": "paroquia", "narra": "", "quem": "berthier", "pose": "", "fala": "Quando o povo não vinha ouvi-lo, ele escrevia folhetos e passava por baixo das portas!", "junto": "miguel_o_coroinha", "poseJunto": "" },
+    { "cenario": "paroquia", "narra": "", "quem": "miguel_o_coroinha", "pose": "alegre", "fala": "Igual à Pascom, que leva a mensagem pelo celular!", "junto": "berthier", "poseJunto": "acenando" } ] },
   { "dia": "01-25", "santo": "Conversão de São Paulo", "titulo": "Uma luz no caminho", "revisado": false, "quadros": [
     { "cenario": "campo", "narra": "Saulo ia para Damasco prender os cristãos.", "quem": "vovo", "pose": "apontando", "fala": "No caminho, uma luz forte o derrubou e ele ouviu a voz de Jesus.", "junto": "pedrinho", "poseJunto": "" },
     { "cenario": "campo", "narra": "", "quem": "vovo", "pose": "", "fala": "Ficou três dias sem enxergar, até que Ananias rezou por ele.", "junto": "pedrinho", "poseJunto": "" },
     { "cenario": "campo", "narra": "", "quem": "pedrinho", "pose": "alegre", "fala": "E ele virou o apóstolo Paulo, que levou Jesus para muitos povos!", "junto": "vovo", "poseJunto": "rindo" } ] },
   { "dia": "01-28", "santo": "São Tomás de Aquino", "titulo": "O sábio humilde", "revisado": false, "quadros": [
-    { "cenario": "catequese", "narra": "Na escola, alguns colegas chamavam Tomás de \"boi mudo\".", "quem": "vovo", "pose": "", "fala": "Ele era grande e quieto, e muitos achavam que ele não sabia nada.", "junto": "pedrinho", "poseJunto": "" },
-    { "cenario": "catequese", "narra": "", "quem": "vovo", "pose": "apontando", "fala": "Mas ele se tornou um dos maiores professores da Igreja!", "junto": "pedrinho", "poseJunto": "" },
-    { "cenario": "catequese", "narra": "", "quem": "vovo", "pose": "rindo", "fala": "E continuou humilde: rezava muito antes de estudar.", "junto": "pedrinho", "poseJunto": "alegre" } ] },
+    { "cenario": "catequese", "narra": "Na escola, alguns colegas chamavam Tomás de \"boi mudo\".", "quem": "vovo", "pose": "", "fala": "Ele era grande e quieto, e muitos achavam que ele não sabia nada.", "junto": "miguel_o_coroinha", "poseJunto": "" },
+    { "cenario": "catequese", "narra": "", "quem": "vovo", "pose": "apontando", "fala": "Mas ele se tornou um dos maiores professores da Igreja!", "junto": "miguel_o_coroinha", "poseJunto": "" },
+    { "cenario": "catequese", "narra": "", "quem": "vovo", "pose": "rindo", "fala": "E continuou humilde: rezava muito antes de estudar.", "junto": "miguel_o_coroinha", "poseJunto": "alegre" } ] },
   { "dia": "01-31", "santo": "São João Bosco", "titulo": "O padre da alegria", "revisado": false, "quadros": [
     { "cenario": "campo", "narra": "Na Itália, um padre reunia os meninos que viviam pela rua.", "quem": "berthier", "pose": "explicando", "fala": "Dom Bosco brincava, fazia mágicas e malabarismos para juntar a meninada.", "junto": "pedrinho", "poseJunto": "" },
     { "cenario": "campo", "narra": "", "quem": "berthier", "pose": "", "fala": "Depois ensinava uma profissão, o catecismo e a rezar.", "junto": "pedrinho", "poseJunto": "" },
     { "cenario": "campo", "narra": "", "quem": "pedrinho", "pose": "alegre", "fala": "Eu ia adorar ser amigo dele!", "junto": "berthier", "poseJunto": "acenando" } ] },
   { "dia": "02-02", "santo": "Apresentação do Senhor", "titulo": "As velas de Simeão", "revisado": false, "quadros": [
-    { "cenario": "igreja", "narra": "Quarenta dias depois do Natal, Maria e José levaram Jesus ao Templo.", "quem": "vovo", "pose": "", "fala": "Lá estava o velho Simeão, que esperava ver o Salvador.", "junto": "pedrinho", "poseJunto": "" },
-    { "cenario": "igreja", "narra": "", "quem": "vovo", "pose": "apontando", "fala": "Ele pegou o Menino no colo e disse que Jesus era a luz para todos os povos.", "junto": "pedrinho", "poseJunto": "" },
-    { "cenario": "igreja", "narra": "", "quem": "berthier", "pose": "abencoando", "fala": "Por isso hoje abençoamos as velas: Jesus é a nossa luz!", "junto": "pedrinho", "poseJunto": "rezando" } ] },
+    { "cenario": "igreja", "narra": "Quarenta dias depois do Natal, Maria e José levaram Jesus ao Templo.", "quem": "vovo", "pose": "", "fala": "Lá estava o velho Simeão, que esperava ver o Salvador.", "junto": "miguel_o_coroinha", "poseJunto": "" },
+    { "cenario": "igreja", "narra": "", "quem": "vovo", "pose": "apontando", "fala": "Ele pegou o Menino no colo e disse que Jesus era a luz para todos os povos.", "junto": "miguel_o_coroinha", "poseJunto": "" },
+    { "cenario": "igreja", "narra": "", "quem": "berthier", "pose": "abencoando", "fala": "Por isso hoje abençoamos as velas: Jesus é a nossa luz!", "junto": "miguel_o_coroinha", "poseJunto": "rezando" } ] },
   { "dia": "03-19", "santo": "São José", "titulo": "O guarda de Jesus", "revisado": false, "quadros": [
     { "cenario": "oficina", "narra": "Hoje é a festa de São José, esposo de Maria.", "quem": "vovo", "pose": "", "fala": "Deus confiou a José o cuidado de Jesus e de Maria.", "junto": "pedrinho", "poseJunto": "" },
     { "cenario": "oficina", "narra": "", "quem": "vovo", "pose": "apontando", "fala": "Ele trabalhava, protegia a família e confiava em Deus em tudo.", "junto": "pedrinho", "poseJunto": "" },
     { "cenario": "oficina", "narra": "", "quem": "pedrinho", "pose": "rezando", "fala": "São José, cuida da minha família também!", "junto": "vovo", "poseJunto": "" } ] },
   { "dia": "05-01", "santo": "São José Operário", "titulo": "O carpinteiro de Nazaré", "revisado": false, "quadros": [
-    { "cenario": "oficina", "narra": "Primeiro de maio, Dia do Trabalhador!", "quem": "pedrinho", "pose": "alegre", "fala": "Hoje é festa de São José Operário!", "junto": "berthier", "poseJunto": "" },
-    { "cenario": "oficina", "narra": "", "quem": "berthier", "pose": "explicando", "fala": "José era carpinteiro e ensinou Jesus a trabalhar com as mãos.", "junto": "pedrinho", "poseJunto": "" },
-    { "cenario": "paroquia", "narra": "", "quem": "berthier", "pose": "abencoando", "fala": "Vamos pedir a ele por todos os trabalhadores e por quem procura emprego.", "junto": "pedrinho", "poseJunto": "rezando" } ] },
+    { "cenario": "oficina", "narra": "Primeiro de maio, Dia do Trabalhador!", "quem": "miguel_o_coroinha", "pose": "alegre", "fala": "Hoje é festa de São José Operário!", "junto": "berthier", "poseJunto": "" },
+    { "cenario": "oficina", "narra": "", "quem": "berthier", "pose": "explicando", "fala": "José era carpinteiro e ensinou Jesus a trabalhar com as mãos.", "junto": "miguel_o_coroinha", "poseJunto": "" },
+    { "cenario": "paroquia", "narra": "", "quem": "berthier", "pose": "abencoando", "fala": "Vamos pedir a ele por todos os trabalhadores e por quem procura emprego.", "junto": "miguel_o_coroinha", "poseJunto": "rezando" } ] },
   { "dia": "06-13", "santo": "Santo Antônio", "titulo": "O amigo dos pobres", "revisado": false, "quadros": [
     { "cenario": "igreja", "narra": "Santo Antônio nasceu em Lisboa, em Portugal.", "quem": "vovo", "pose": "", "fala": "Ele virou frade franciscano e pregava tão bem que o povo vinha de longe para ouvir.", "junto": "pedrinho", "poseJunto": "" },
     { "cenario": "igreja", "narra": "", "quem": "vovo", "pose": "apontando", "fala": "Cuidava muito dos pobres. Até hoje muitas igrejas distribuem o pão de Santo Antônio.", "junto": "pedrinho", "poseJunto": "" },
     { "cenario": "igreja", "narra": "", "quem": "pedrinho", "pose": "alegre", "fala": "E nas imagens ele aparece com o Menino Jesus no colo!", "junto": "vovo", "poseJunto": "rindo" } ] },
   { "dia": "06-24", "santo": "São João Batista", "titulo": "Quem preparou o caminho", "revisado": false, "quadros": [
-    { "cenario": "junina", "narra": "Festa junina! Hoje é dia de São João.", "quem": "vovo", "pose": "rindo", "fala": "Conta a tradição que Isabel acendeu uma fogueira para avisar Maria que João tinha nascido!", "junto": "pedrinho", "poseJunto": "" },
-    { "cenario": "lago", "narra": "", "quem": "vovo", "pose": "apontando", "fala": "Quando cresceu, João batizava no rio Jordão e anunciava que Jesus estava chegando.", "junto": "pedrinho", "poseJunto": "" },
-    { "cenario": "junina", "narra": "", "quem": "pedrinho", "pose": "alegre", "fala": "Ele preparou o caminho para Jesus. Viva São João!", "junto": "vovo", "poseJunto": "rindo" } ] },
+    { "cenario": "junina", "narra": "Festa junina! Hoje é dia de São João.", "quem": "vovo", "pose": "rindo", "fala": "Conta a tradição que Isabel acendeu uma fogueira para avisar Maria que João tinha nascido!", "junto": "miguel_o_coroinha", "poseJunto": "" },
+    { "cenario": "lago", "narra": "", "quem": "vovo", "pose": "apontando", "fala": "Quando cresceu, João batizava no rio Jordão e anunciava que Jesus estava chegando.", "junto": "miguel_o_coroinha", "poseJunto": "" },
+    { "cenario": "junina", "narra": "", "quem": "miguel_o_coroinha", "pose": "alegre", "fala": "Ele preparou o caminho para Jesus. Viva São João!", "junto": "vovo", "poseJunto": "rindo" } ] },
   { "dia": "06-29", "santo": "São Pedro e São Paulo", "titulo": "As duas colunas", "revisado": false, "quadros": [
     { "cenario": "lago", "narra": "Pedro era pescador no mar da Galileia.", "quem": "berthier", "pose": "explicando", "fala": "Jesus o chamou para ser pescador de gente e o pôs como chefe dos apóstolos.", "junto": "pedrinho", "poseJunto": "" },
     { "cenario": "igreja", "narra": "", "quem": "berthier", "pose": "", "fala": "Paulo viajou por muitos lugares e escreveu cartas para as comunidades.", "junto": "pedrinho", "poseJunto": "" },
     { "cenario": "igreja", "narra": "", "quem": "pedrinho", "pose": "alegre", "fala": "Um cuidou da Igreja e o outro levou Jesus para longe!", "junto": "berthier", "poseJunto": "abencoando" } ] },
   { "dia": "10-01", "santo": "Santa Teresinha", "titulo": "O pequeno caminho", "revisado": false, "quadros": [
-    { "cenario": "casa_sala", "narra": "Teresinha viveu na França e entrou no Carmelo bem jovem.", "quem": "vovo", "pose": "", "fala": "Ela dizia que dá para ser santo fazendo as coisas pequenas com muito amor.", "junto": "pedrinho", "poseJunto": "" },
-    { "cenario": "casa_sala", "narra": "", "quem": "pedrinho", "pose": "", "fala": "Até arrumar a cama?", "junto": "vovo", "poseJunto": "rindo" },
-    { "cenario": "casa_sala", "narra": "", "quem": "vovo", "pose": "apontando", "fala": "Até arrumar a cama! E ela é padroeira das missões, mesmo sem sair do convento.", "junto": "pedrinho", "poseJunto": "alegre" } ] },
+    { "cenario": "casa_sala", "narra": "Teresinha viveu na França e entrou no Carmelo bem jovem.", "quem": "vovo", "pose": "", "fala": "Ela dizia que dá para ser santo fazendo as coisas pequenas com muito amor.", "junto": "miguel_o_coroinha", "poseJunto": "" },
+    { "cenario": "casa_sala", "narra": "", "quem": "miguel_o_coroinha", "pose": "", "fala": "Até arrumar a cama?", "junto": "vovo", "poseJunto": "rindo" },
+    { "cenario": "casa_sala", "narra": "", "quem": "vovo", "pose": "apontando", "fala": "Até arrumar a cama! E ela é padroeira das missões, mesmo sem sair do convento.", "junto": "miguel_o_coroinha", "poseJunto": "alegre" } ] },
   { "dia": "10-04", "santo": "São Francisco de Assis", "titulo": "O irmão de todos", "revisado": false, "quadros": [
     { "cenario": "campo", "narra": "Francisco era filho de um comerciante rico de Assis.", "quem": "berthier", "pose": "explicando", "fala": "Ele deixou tudo para viver pobre e seguir Jesus com alegria.", "junto": "pedrinho", "poseJunto": "" },
     { "cenario": "campo", "narra": "", "quem": "berthier", "pose": "", "fala": "Chamava o sol, a lua e os animais de irmãos, porque tudo foi criado por Deus.", "junto": "pedrinho", "poseJunto": "" },
     { "cenario": "campo", "narra": "", "quem": "pedrinho", "pose": "alegre", "fala": "Então vou cuidar da natureza e dos bichinhos!", "junto": "berthier", "poseJunto": "abencoando" } ] },
   { "dia": "10-12", "santo": "Nossa Senhora Aparecida", "titulo": "A imagem do rio", "revisado": false, "quadros": [
-    { "cenario": "lago", "narra": "Em 1717, três pescadores jogaram a rede no rio Paraíba do Sul.", "quem": "vovo", "pose": "apontando", "fala": "Primeiro veio o corpo de uma imagem de Nossa Senhora, e depois a cabeça!", "junto": "pedrinho", "poseJunto": "" },
-    { "cenario": "lago", "narra": "", "quem": "vovo", "pose": "rindo", "fala": "E depois disso os peixes encheram as redes!", "junto": "pedrinho", "poseJunto": "alegre" },
-    { "cenario": "igreja", "narra": "", "quem": "pedrinho", "pose": "rezando", "fala": "Nossa Senhora Aparecida, padroeira do Brasil, rogai por nós!", "junto": "vovo", "poseJunto": "" } ] },
+    { "cenario": "lago", "narra": "Em 1717, três pescadores jogaram a rede no rio Paraíba do Sul.", "quem": "vovo", "pose": "apontando", "fala": "Primeiro veio o corpo de uma imagem de Nossa Senhora, e depois a cabeça!", "junto": "miguel_o_coroinha", "poseJunto": "" },
+    { "cenario": "lago", "narra": "", "quem": "vovo", "pose": "rindo", "fala": "E depois disso os peixes encheram as redes!", "junto": "miguel_o_coroinha", "poseJunto": "alegre" },
+    { "cenario": "igreja", "narra": "", "quem": "miguel_o_coroinha", "pose": "rezando", "fala": "Nossa Senhora Aparecida, padroeira do Brasil, rogai por nós!", "junto": "vovo", "poseJunto": "" } ] },
   { "dia": "11-01", "santo": "Todos os Santos", "titulo": "A família do céu", "revisado": false, "quadros": [
     { "cenario": "igreja", "narra": "", "quem": "berthier", "pose": "explicando", "fala": "Hoje lembramos todos os santos, até os que ninguém conhece pelo nome.", "junto": "pedrinho", "poseJunto": "" },
     { "cenario": "igreja", "narra": "", "quem": "pedrinho", "pose": "", "fala": "Tem santo que não está no calendário?", "junto": "berthier", "poseJunto": "" },
     { "cenario": "igreja", "narra": "", "quem": "berthier", "pose": "abencoando", "fala": "Muitos! Gente simples que amou a Deus. E você também é chamado a ser santo.", "junto": "pedrinho", "poseJunto": "alegre" } ] },
   { "dia": "12-25", "santo": "Natal do Senhor", "titulo": "Deus nasceu pequenino", "revisado": false, "quadros": [
-    { "cenario": "belem", "narra": "Em Belém, numa noite fria…", "quem": "vovo", "pose": "", "fala": "Maria e José não acharam lugar na hospedaria, e Jesus nasceu numa manjedoura.", "junto": "pedrinho", "poseJunto": "" },
-    { "cenario": "belem", "narra": "", "quem": "pedrinho", "pose": "alegre", "fala": "Deus quis nascer pequenininho, igual a gente?", "junto": "vovo", "poseJunto": "rindo" },
-    { "cenario": "igreja", "narra": "", "quem": "berthier", "pose": "abencoando", "fala": "Isso mesmo! Deus se fez criança por amor a nós. Feliz Natal!", "junto": "pedrinho", "poseJunto": "acenando" } ] },
+    { "cenario": "belem", "narra": "Em Belém, numa noite fria…", "quem": "vovo", "pose": "", "fala": "Maria e José não acharam lugar na hospedaria, e Jesus nasceu numa manjedoura.", "junto": "miguel_o_coroinha", "poseJunto": "" },
+    { "cenario": "belem", "narra": "", "quem": "miguel_o_coroinha", "pose": "alegre", "fala": "Deus quis nascer pequenininho, igual a gente?", "junto": "vovo", "poseJunto": "rindo" },
+    { "cenario": "igreja", "narra": "", "quem": "berthier", "pose": "abencoando", "fala": "Isso mesmo! Deus se fez criança por amor a nós. Feliz Natal!", "junto": "miguel_o_coroinha", "poseJunto": "acenando" } ] },
   { "dia": "12-26", "santo": "Santo Estêvão", "titulo": "O primeiro mártir", "revisado": false, "quadros": [
     { "cenario": "igreja", "narra": "Logo depois do Natal, a Igreja lembra Santo Estêvão.", "quem": "berthier", "pose": "explicando", "fala": "Estêvão foi um dos primeiros diáconos: cuidava das viúvas e dos pobres.", "junto": "pedrinho", "poseJunto": "" },
     { "cenario": "igreja", "narra": "", "quem": "pedrinho", "pose": "", "fala": "E por que ele é chamado de mártir?", "junto": "berthier", "poseJunto": "" },
     { "cenario": "igreja", "narra": "", "quem": "berthier", "pose": "rezando", "fala": "Ele deu a vida por Jesus e, no fim, ainda perdoou quem o maltratava.", "junto": "pedrinho", "poseJunto": "rezando" } ] },
   { "dia": "12-27", "santo": "São João Evangelista", "titulo": "O discípulo amado", "revisado": false, "quadros": [
-    { "cenario": "casa_sala", "narra": "Hoje é dia de São João, apóstolo e evangelista.", "quem": "vovo", "pose": "apontando", "fala": "João era um dos apóstolos mais novos e muito amigo de Jesus.", "junto": "pedrinho", "poseJunto": "" },
-    { "cenario": "casa_sala", "narra": "", "quem": "vovo", "pose": "", "fala": "Na cruz, Jesus pediu a João que cuidasse de Maria como sua mãe.", "junto": "pedrinho", "poseJunto": "" },
-    { "cenario": "casa_sala", "narra": "", "quem": "pedrinho", "pose": "alegre", "fala": "E ele escreveu que Deus é amor! Vou lembrar disso.", "junto": "vovo", "poseJunto": "rindo" } ] },
+    { "cenario": "casa_sala", "narra": "Hoje é dia de São João, apóstolo e evangelista.", "quem": "vovo", "pose": "apontando", "fala": "João era um dos apóstolos mais novos e muito amigo de Jesus.", "junto": "miguel_o_coroinha", "poseJunto": "" },
+    { "cenario": "casa_sala", "narra": "", "quem": "vovo", "pose": "", "fala": "Na cruz, Jesus pediu a João que cuidasse de Maria como sua mãe.", "junto": "miguel_o_coroinha", "poseJunto": "" },
+    { "cenario": "casa_sala", "narra": "", "quem": "miguel_o_coroinha", "pose": "alegre", "fala": "E ele escreveu que Deus é amor! Vou lembrar disso.", "junto": "vovo", "poseJunto": "rindo" } ] },
   { "dia": "12-28", "santo": "Santos Inocentes", "titulo": "As crianças de Belém", "revisado": false, "quadros": [
     { "cenario": "belem", "narra": "O rei Herodes teve medo do Menino Jesus.", "quem": "vovo", "pose": "", "fala": "Ele mandou fazer mal aos meninos pequenos de Belém.", "junto": "pedrinho", "poseJunto": "" },
     { "cenario": "belem", "narra": "Mas um anjo avisou José em sonho.", "quem": "vovo", "pose": "apontando", "fala": "José levou Maria e o Menino para o Egito, e Jesus ficou a salvo.", "junto": "pedrinho", "poseJunto": "" },
     { "cenario": "igreja", "narra": "", "quem": "berthier", "pose": "rezando", "fala": "Hoje rezamos por todas as crianças, para que sejam protegidas e amadas.", "junto": "pedrinho", "poseJunto": "rezando" } ] },
   { "dia": "12-31", "santo": "São Silvestre", "titulo": "O papa da paz", "revisado": false, "quadros": [
-    { "cenario": "paroquia", "narra": "No último dia do ano, lembramos São Silvestre.", "quem": "berthier", "pose": "explicando", "fala": "Ele foi papa logo depois que os cristãos ganharam liberdade para rezar em paz.", "junto": "pedrinho", "poseJunto": "" },
-    { "cenario": "paroquia", "narra": "", "quem": "pedrinho", "pose": "", "fala": "Antes eles não podiam?", "junto": "berthier", "poseJunto": "" },
-    { "cenario": "paroquia", "narra": "", "quem": "berthier", "pose": "abencoando", "fala": "Por muito tempo, não. Agradeçamos a fé livre e peçamos um ano novo com Deus!", "junto": "pedrinho", "poseJunto": "acenando" } ] }
+    { "cenario": "paroquia", "narra": "No último dia do ano, lembramos São Silvestre.", "quem": "berthier", "pose": "explicando", "fala": "Ele foi papa logo depois que os cristãos ganharam liberdade para rezar em paz.", "junto": "miguel_o_coroinha", "poseJunto": "" },
+    { "cenario": "paroquia", "narra": "", "quem": "miguel_o_coroinha", "pose": "", "fala": "Antes eles não podiam?", "junto": "berthier", "poseJunto": "" },
+    { "cenario": "paroquia", "narra": "", "quem": "berthier", "pose": "abencoando", "fala": "Por muito tempo, não. Agradeçamos a fé livre e peçamos um ano novo com Deus!", "junto": "miguel_o_coroinha", "poseJunto": "acenando" } ] }
 ]

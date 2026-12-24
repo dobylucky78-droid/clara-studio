@@ -131,7 +131,7 @@ namespace MiguelAngelusStudio
         public static string TextoAlt(Historia h)
         {
             var nomes = Bonequinhos.Pacotes().ToDictionary(p => p.Id, p => p.Nome);
-            string N(string id) => nomes.TryGetValue(id ?? "", out var n) ? n : (id ?? "");
+            string N(string id) => nomes.TryGetValue(id ?? "", out var n) ? n : string.IsNullOrEmpty(id) ? "" : nomes.GetValueOrDefault("pedrinho", id);
             var sb = new StringBuilder($"Tirinha do santo do dia: {h.Santo}. ");
             int i = 1;
             foreach (var q in h.Quadros)
@@ -261,7 +261,9 @@ namespace MiguelAngelusStudio
             var figs = new List<(Bitmap img, double topoImg, double pes, double altura, double rx)>();
             foreach (var a in atores)
             {
-                var p = pacotes.FirstOrDefault(x => x.Id == a.id);
+                // (23/12) o Miguel (e outros bonequinhos da paróquia) não vem com o programa: chega pela ☁ Paróquia.
+                // Num computador que ainda não tem, entra o Pedrinho no lugar (o quadro não fica vazio)
+                var p = pacotes.FirstOrDefault(x => x.Id == a.id) ?? (string.IsNullOrEmpty(a.id) ? null : pacotes.FirstOrDefault(x => x.Id == "pedrinho"));
                 var nome = p == null ? null : Txt(Prop(p.J, "poses"), a.pose ?? "") ?? Txt(p.J, "corpo");
                 var arq = nome == null ? null : Path.Combine(p.Pasta, nome);
                 if (arq == null || !File.Exists(arq)) { figs.Add((null, 0, 0, 0, 0)); continue; }

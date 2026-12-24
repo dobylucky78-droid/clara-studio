@@ -35,6 +35,12 @@ namespace MiguelAngelusStudio
             if (args.Length == 2 && args[0] == "--teste-3d" && !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("STUDIO_DADOS"))) return Teste3D.Rodar(args[1]);
             // teste da 🎞 Edição sem a tela (importa, monta e gera), só numa cópia dos dados (STUDIO_DADOS)
             if (args.Length == 2 && args[0] == "--teste-edicao" && !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("STUDIO_DADOS"))) return TesteEdicao(args[1]);
+            // (23/12) teste das 📰 Tirinhas sem a tela: desenha a do dia (aaaa-mm-dd) e diz onde ficou, só numa cópia dos dados
+            if (args.Length == 2 && args[0] == "--teste-tirinha" && !string.IsNullOrEmpty(Environment.GetEnvironmentVariable("STUDIO_DADOS")))
+            {
+                try { Console.WriteLine(Tirinhas.Desenhar(DateTime.ParseExact(args[1], "yyyy-MM-dd", null))); return 0; }
+                catch (Exception e) { Console.WriteLine("ERRO: " + e.Message); return 1; }
+            }
             ModeloDoCast();
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
