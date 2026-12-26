@@ -99,6 +99,13 @@ details.ct-sec>summary .dir{margin-left:auto;text-transform:none;letter-spacing:
 .ct-linha .ct-lixo{min-height:0;padding:2px 8px;align-self:center}
 .ct-linha input[type=checkbox]{width:auto;min-height:0;margin:0;align-self:center}
 .ct-marcar{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.ct-grupo{margin:6px 0 10px}
+.ct-grupo-tit{font-size:12px;font-weight:600;color:var(--su);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:0 0 4px}
+.ct-cartao{margin:4px 0}
+.ct-cartao>.ct-corpo{border:1px solid var(--bd);border-radius:10px;background:var(--pn2);padding:6px 8px;display:grid;gap:3px}
+.ct-cartao-nome{font-weight:600;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ct-botoes{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.ct-botoes .ct-lixo{margin-left:auto}
 .ct-perigo{border-color:var(--vivo)!important;color:var(--vivo)!important}
 dialog.ct-apagar{width:min(480px,92vw);background:var(--pn);color:var(--tx);border:1px solid var(--bd);border-radius:14px;padding:18px 22px;box-shadow:0 20px 60px rgba(0,0,0,.55)}
 dialog.ct-apagar::backdrop{background:rgba(0,0,0,.6)}

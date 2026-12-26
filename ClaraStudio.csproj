@@ -21,7 +21,7 @@
     <RootNamespace>MiguelAngelusStudio</RootNamespace>
     <ApplicationIcon>..\marca\icone.ico</ApplicationIcon>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
-    <Version>1.0.4</Version>
+    <Version>1.0.5</Version>
     <Product>Clara Studio</Product>
     <Description>Clara Studio — vídeos e animações da Pascom (série MiguelAngelus)</Description>
     <Copyright>Copyright (c) 2026 Marcio Aurelio Rios Martins — licença MIT</Copyright>

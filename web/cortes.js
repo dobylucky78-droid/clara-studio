@@ -21,6 +21,23 @@ const ctChave = (nome, corte) => (corte ? 'c:' : 'h:') + nome;
 const ctMb = b => !b ? '' : b >= 1073741824 ? (b / 1073741824).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + ' GB' : Math.max(1, Math.round(b / 1048576)) + ' MB';
 const ctMarca = (nome, corte) => CT.marcar ? `<input type="checkbox" data-marca="${esc(ctChave(nome, corte))}" ${CT.marcados?.has(ctChave(nome, corte)) ? 'checked' : ''} title="Marcar para apagar">` : '';
 const ctLixo = (nome, corte) => `<button class="peq ct-lixo" data-lixo="${esc(nome)}" data-corte="${corte ? 1 : ''}" title="Apagar…">🗑</button>`;
+// "<vídeo> - corte 15m54-16m42.mp4" → base (o vídeo), rótulo "15:54 – 16:42" e duração "48 s"
+const ctHms = (h, m, s) => (+h || 0) * 3600 + (+m || 0) * 60 + (+s || 0);
+const ctRelogio = t => { const h = Math.floor(t / 3600), m = Math.floor(t % 3600 / 60), s = t % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0'); };
+function ctPartesCorte(nome) {
+  const sem = nome.replace(/\.mp4$/i, ''), i = sem.lastIndexOf(' - corte ');
+  if (i < 0) return { base: 'Outros cortes', rotulo: sem, dur: '' };
+  const base = sem.slice(0, i), resto = sem.slice(i + 9);
+  const r = resto.match(/^(?:(\d+)h)?(\d+)m(\d+)-(?:(\d+)h)?(\d+)m(\d+)(.*)$/);
+  if (!r) return { base, rotulo: resto, dur: '' };
+  const a = ctHms(r[1], r[2], r[3]), b = ctHms(r[4], r[5], r[6]), d = Math.max(0, b - a);
+  return { base, rotulo: `${ctRelogio(a)} – ${ctRelogio(b)}${r[7] ? ' ' + r[7].trim() : ''}`, dur: d >= 60 ? `${Math.floor(d / 60)} min ${d % 60 ? (d % 60) + ' s' : ''}`.trim() : d + ' s' };
+}
+// "Santa Missa · Natal … — Solenidade · 24_12 19h 0h32m31-0h50m46" → "Santa Missa · 24_12 19h" (o nome inteiro fica no title)
+function ctBaseCurta(base) {
+  const b = base.replace(/\s+\d+h\d+m\d+-\d+h\d+m\d+$/, '').trim(), p = b.split(' · ');
+  return p.length >= 3 ? p[0] + ' · ' + p[p.length - 1] : b;
+}
 function ctRenderLista(m) {
   CT.videos = m.videos || []; CT.temModelo = !!m.temModelo; CT.rodando = !!m.rodando;
   $('#ctVideos').innerHTML = CT.videos.map(v => `<div class="ct-linha">${ctMarca(v.arquivo, false)}<div class="ct-item ${v.arquivo === CT.arquivo ? 'sel' : ''}" role="button" tabindex="0" data-arq="${esc(v.arquivo)}" style="border:1px solid var(--bd);border-radius:10px;cursor:pointer;${v.arquivo === CT.arquivo ? 'border-color:var(--ac);background:var(--acx)' : 'background:var(--pn2)'}">
@@ -28,9 +45,16 @@ function ctRenderLista(m) {
       ${v.transcrito ? '' : `<button class="peq ct-tr" data-transcrever="${esc(v.arquivo)}" ${CT.temModelo && !CT.rodando ? '' : 'disabled'} title="${CT.temModelo ? 'Transcreve neste computador (dá a legenda e as sugestões de corte). Um vídeo de 10 min leva alguns minutos.' : 'Baixe antes o modelo de fala (abaixo)'}">📝 Transcrever</button>`}</div>${ctLixo(v.arquivo, false)}</div>`).join('')
     || '<p class="dica">Nenhum vídeo ainda. Use "➕ Trazer vídeo do computador…" acima.</p>';
   CT.cortes = m.cortes || [];
-  $('#ctProntos').innerHTML = CT.cortes.map(c => `<div class="ct-linha dica" style="align-items:center;margin:3px 0">${ctMarca(c.nome, true)}
-      <span class="ct-corpo">✂ ${esc(c.nome.replace(/\.mp4$/i, ''))}${c.tamanho ? ' · ' + ctMb(c.tamanho) : ''}</span>
-      <button class="peq" data-pub="${esc(c.nome)}">Publicar…</button><button class="peq" data-som="${esc(c.nome)}" title="Acertar o som com a imagem (voz adiantada ou atrasada), sem refazer o corte">🔊</button><button class="peq" data-editar="${esc(c.nome)}" title="Abrir na 🎞 Edição">✏</button>${ctLixo(c.nome, true)}</div>`).join('') || '<p class="dica">Nenhum ainda.</p>';
+  // (26/12/2026) cartões agrupados pelo vídeo de origem: na coluna estreita o nome inteiro quebrava palavra por palavra
+  const grupos = new Map();
+  for (const c of CT.cortes) { const p = ctPartesCorte(c.nome); if (!grupos.has(p.base)) grupos.set(p.base, []); grupos.get(p.base).push({ c, p }); }
+  $('#ctProntos').innerHTML = [...grupos].map(([base, itens]) => `<div class="ct-grupo">
+      <div class="ct-grupo-tit" title="${esc(base)}">🎬 ${esc(ctBaseCurta(base))}</div>
+      ${itens.map(({ c, p }) => `<div class="ct-linha ct-cartao">${ctMarca(c.nome, true)}<div class="ct-corpo" title="${esc(c.nome.replace(/\.mp4$/i, ''))}">
+        <div class="ct-cartao-nome">✂ ${esc(p.rotulo)}</div>
+        <div class="dica">${[p.dur, c.tamanho ? ctMb(c.tamanho) : ''].filter(Boolean).join(' · ')}</div>
+        <div class="ct-botoes"><button class="peq" data-pub="${esc(c.nome)}">Publicar…</button><button class="peq" data-som="${esc(c.nome)}" title="Acertar o som com a imagem (voz adiantada ou atrasada), sem refazer o corte">🔊</button><button class="peq" data-editar="${esc(c.nome)}" title="Abrir na 🎞 Edição">✏</button>${ctLixo(c.nome, true)}</div>
+      </div></div>`).join('')}</div>`).join('') || '<p class="dica">Nenhum ainda.</p>';
   $('#ctNHom').textContent = CT.videos.length ? `(${CT.videos.length})` : '';
   $('#ctNCor').textContent = CT.cortes.length ? `(${CT.cortes.length})` : '';
   $('#ctModelo').hidden = !!m.temModelo;
