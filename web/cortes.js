@@ -30,7 +30,7 @@ function ctRenderLista(m) {
   CT.cortes = m.cortes || [];
   $('#ctProntos').innerHTML = CT.cortes.map(c => `<div class="ct-linha dica" style="align-items:center;margin:3px 0">${ctMarca(c.nome, true)}
       <span class="ct-corpo">✂ ${esc(c.nome.replace(/\.mp4$/i, ''))}${c.tamanho ? ' · ' + ctMb(c.tamanho) : ''}</span>
-      <button class="peq" data-pub="${esc(c.nome)}">Publicar…</button><button class="peq" data-editar="${esc(c.nome)}" title="Abrir na 🎞 Edição">✏</button>${ctLixo(c.nome, true)}</div>`).join('') || '<p class="dica">Nenhum ainda.</p>';
+      <button class="peq" data-pub="${esc(c.nome)}">Publicar…</button><button class="peq" data-som="${esc(c.nome)}" title="Acertar o som com a imagem (voz adiantada ou atrasada), sem refazer o corte">🔊</button><button class="peq" data-editar="${esc(c.nome)}" title="Abrir na 🎞 Edição">✏</button>${ctLixo(c.nome, true)}</div>`).join('') || '<p class="dica">Nenhum ainda.</p>';
   $('#ctNHom').textContent = CT.videos.length ? `(${CT.videos.length})` : '';
   $('#ctNCor').textContent = CT.cortes.length ? `(${CT.cortes.length})` : '';
   $('#ctModelo').hidden = !!m.temModelo;
@@ -250,6 +250,7 @@ $('#ctVinhetasPasta').onclick = () => enviar({ tipo: 'cortesVinhetasPasta' });
 // ---------- publicar um corte à mão (Instagram/Facebook pela Meta, YouTube Studio) ----------
 $('#ctProntos').addEventListener('click', e => {
   const ed = e.target.closest('[data-editar]'); if (ed) return edEditar('cortes', ed.dataset.editar);
+  const so = e.target.closest('[data-som]'); if (so) return ctSomAbrir(so.dataset.som);
   const b = e.target.closest('[data-pub]'); if (!b) return;
   CT.pub = b.dataset.pub;
   const base = CT.pub.replace(/\.mp4$/i, '').replace(/\s*-\s*corte\s+[\dmh-]+$/i, '').replace(' (em pé)', '').trim();
@@ -264,6 +265,38 @@ const ctPubManual = onde => { ctPubGuardarFim(); enviar({ tipo: 'cortePublicar',
 $('#ctPubMeta').onclick = () => ctPubManual('meta');
 $('#ctPubStudio').onclick = () => ctPubManual('youtube');
 $('#ctPubFechar').onclick = () => { $('#ctPub').hidden = true; CT.pub = null; };
+
+// ---------- (25/12/2026) acertar o som de um corte pronto: assiste, muda os ms, aplica no próprio corte (segundos) ----------
+const ctSomVer = (nome, novo) => { const v = $('#ctSomVideo'); v.src = 'https://videos.local/Cortes/' + encodeURIComponent(nome) + (novo ? '?v=' + Date.now() : ''); v.load(); };
+function ctSomAbrir(nome) {
+  CT.som = nome;
+  $('#ctSomNome').textContent = '🔊 ' + nome.replace(/\.mp4$/i, '');
+  $('#ctSomMs').value = ctLs('ctSomMs') || '300';
+  $('#ctSomFeito').textContent = '';
+  ctSomVer(nome, true);
+  $('#ctSom').hidden = false; $('#ctSom').scrollIntoView({ block: 'nearest' });
+}
+const ctSomPasso = d => { const i = $('#ctSomMs'); i.value = String((parseInt(i.value, 10) || 0) + d); };
+$('#ctSomMenos').onclick = () => ctSomPasso(-50);
+$('#ctSomMais').onclick = () => ctSomPasso(50);
+$('#ctSomAplicar').onclick = () => {
+  const ms = parseInt($('#ctSomMs').value, 10) || 0;
+  if (!CT.som || !ms) return;
+  if (Math.abs(ms) > 2000) return alert('Use até 2000 ms (2 segundos) para mais ou para menos.');
+  ctLs('ctSomMs', String(ms));
+  const v = $('#ctSomVideo'); v.pause(); v.removeAttribute('src'); v.load();   // solta o arquivo para o Studio poder trocar
+  $('#ctSomAplicar').disabled = true; $('#ctSomFeito').textContent = 'Acertando…';
+  enviar({ tipo: 'corteSom', nome: CT.som, ms });
+};
+$('#ctSomFechar').onclick = () => { const v = $('#ctSomVideo'); v.pause(); v.removeAttribute('src'); v.load(); $('#ctSom').hidden = true; CT.som = null; };
+window.chrome?.webview?.addEventListener('message', e => {
+  const m = e.data; if (!m || m.tipo !== 'corteSomPronto') return;
+  $('#ctSomAplicar').disabled = false;
+  if (m.nome !== CT.som) return;
+  $('#ctSomFeito').textContent = m.erro ? '⚠ ' + m.erro
+    : `✔ Som ${m.ms > 0 ? 'atrasado' : 'adiantado'} ${Math.abs(m.ms)} ms. Assista; se ainda não bateu, aplique mais um ajuste (para desfazer, aplique ${-m.ms}).`;
+  ctSomVer(CT.som, true);
+});
 
 // ---------- seções da esquerda que abrem e fecham (o Studio lembra) ----------
 for (const d of $$('.ct-lado details[data-sec]')) {

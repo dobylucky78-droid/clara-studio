@@ -583,6 +583,21 @@ namespace MiguelAngelusStudio
                 case "cortesMusicasPasta": AbrirPasta(Cortes.PastaMusicas(PastaVideos)); break;
                 case "cortesVinhetasPasta": AbrirPasta(Cortes.PastaVinhetas(PastaVideos)); break;
                 case "cortesPasta": AbrirPasta(PastaCortes); break;
+                // (25/12/2026) acertar o som de um corte pronto (sem refazer o corte): + atrasa a voz, − adianta
+                case "corteSom":
+                    {
+                        var arq = NaPasta(Txt("nome"), PastaCortes); int ms = Num("ms", 0);
+                        if (arq == null) { Enviar(new { tipo = "cortesMsg", texto = "Corte não encontrado na pasta Cortes." }); break; }
+                        if (ms == 0) break;
+                        if (Vertical.Rodando || Cortes.Rodando) { Enviar(new { tipo = "cortesMsg", texto = "Espere terminar: " + Vertical.Estado }); break; }
+                        Vertical.AjustarSom(arq, ms, (f, erro) => Na(() =>
+                        {
+                            Enviar(new { tipo = "corteSomPronto", nome = Path.GetFileName(f), ms, erro });
+                            EnviarCortesLista();
+                        }));
+                        Enviar(new { tipo = "cortesMsg", texto = $"Acertando o som ({(ms > 0 ? "+" : "")}{ms} ms)…" });
+                        break;
+                    }
                 case "abrirPastaTrabalho": AbrirPasta(PastaVideos); break;
 
                 // publicar à mão no Instagram/Facebook (Meta Business Suite) ou no YouTube Studio: copia a legenda, abre a página e mostra o arquivo
