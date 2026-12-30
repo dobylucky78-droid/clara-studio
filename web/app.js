@@ -50,6 +50,46 @@ window.chrome?.webview?.addEventListener('message', e => {
   $('#ctTrzTranscrever').checked = !!m.transcreverSozinho;
   $('#ctBrasaoNome').textContent = m.brasao ? `(${m.brasao})` : '(escolha em 🛡 Brasão…)';
   $('#ctBrasao').disabled = !m.brasao; if (!m.brasao) $('#ctBrasao').checked = false;
+  if (m.conta) mostrarConta(m.conta);
+});
+
+// (1.0.6) 👤 contas: Paróquia (principal), MiguelAngelus, Studio Martins… cada uma com os seus projetos, artes, pasta e brasão
+let CONTA = null;
+const mostrarConta = c => {
+  CONTA = c;
+  $('#contaNome').textContent = c.nome;
+  document.body.classList.toggle('outra-conta', !c.principal);
+  // numa conta que não é a principal, se estava numa aba da paróquia, volta para 🖼 Imagens
+  if (!c.principal && $$('header nav [data-so-principal].sel').length) $('header nav [data-aba="imagens"]').click();
+  $('#contasLista').innerHTML = (c.lista || []).map(x => `<div class="conta-item${x.atual ? ' atual' : ''}">
+    <b>${esc(x.nome)}</b>${x.principal ? '<span class="dica">principal</span>' : ''}${x.atual ? '<span class="dica">✓ aberta aqui</span>' : x.aberta ? '<span class="dica">aberta em outra janela</span>' : ''}
+    ${x.atual ? '' : `<button class="peq" data-conta-abrir="${esc(x.id)}">Abrir</button>`}
+    <button class="peq" data-conta-renomear="${esc(x.id)}" title="Trocar o nome">✏</button>
+    ${x.principal || x.atual ? '' : `<button class="peq" data-conta-tirar="${esc(x.id)}" title="Tirar a conta (projetos e artes dela vão para a Lixeira; a Pasta do Studio dela fica onde está)">🗑</button>`}
+  </div>`).join('');
+  $$('[data-conta-abrir]').forEach(b => b.onclick = () => { b.disabled = true; enviar({ tipo: 'contaAbrir', id: b.dataset.contaAbrir }); });
+  $$('[data-conta-renomear]').forEach(b => b.onclick = () => {
+    const x = c.lista.find(y => y.id === b.dataset.contaRenomear); const nome = prompt('Novo nome da conta:', x?.nome || '');
+    if (nome && nome.trim()) enviar({ tipo: 'contaRenomear', id: b.dataset.contaRenomear, nome: nome.trim() });
+  });
+  $$('[data-conta-tirar]').forEach(b => b.onclick = () => {
+    const x = c.lista.find(y => y.id === b.dataset.contaTirar);
+    if (confirm(`Tirar a conta "${x?.nome}"?\n\nOs projetos da Edição e as artes dela vão para a Lixeira do Windows (dá para recuperar de lá). Os vídeos já feitos na Pasta do Studio dela continuam onde estão.`))
+      enviar({ tipo: 'contaTirar', id: b.dataset.contaTirar });
+  });
+};
+$('#btnConta').onclick = () => { $('#contasErro').hidden = true; enviar({ tipo: 'contas' }); if (!$('#dlgContas').open) $('#dlgContas').showModal(); };
+$('#contasFechar').onclick = () => $('#dlgContas').close();
+$('#contaCriar').onclick = () => {
+  const nome = $('#contaNova').value.trim(); if (!nome) return $('#contaNova').focus();
+  $('#contaCriar').disabled = true; enviar({ tipo: 'contaCriar', nome, abrir: true });
+};
+window.chrome?.webview?.addEventListener('message', e => {
+  const m = e.data; if (m?.tipo !== 'contas') return;
+  $('#contaCriar').disabled = false;
+  if (m.conta) mostrarConta(m.conta);
+  $('#contasErro').hidden = !m.erro; $('#contasErro').textContent = m.erro ? '⚠ ' + m.erro : '';
+  if (m.erro) $$('[data-conta-abrir]').forEach(b => b.disabled = false); else $('#contaNova').value = '';
 });
 // (1.0.0) ⬆ versão nova no GitHub: procura 15 s depois de abrir (só na cópia instalada e assinada) e mostra a faixa no topo
 let ATUALIZACAO = null, buscaManual = false;

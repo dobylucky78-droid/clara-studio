@@ -95,7 +95,7 @@ namespace MiguelAngelusStudio
             });
         }
 
-        public const string Instrucoes = "Ferramentas do Clara Studio (vídeos e artes da Pascom, no computador da pessoa): sem prefixo, a aba 🎞 Edição (editor de vídeo); com img_, a aba 🖼 Imagens (artes estilo Canva: posts, stories, cartazes). O Studio precisa estar aberto, com o 🤖 IA ligado. Comece por ver_projeto (ou img_ver); tempos em segundos; cada mudança pode ser desfeita (desfazer / img_desfazer ou Ctrl+Z). Confira com ver_tela / img_tela antes de gerar_video / img_salvar.";
+        public const string Instrucoes = "Ferramentas do Clara Studio (vídeos e artes da Pascom, no computador da pessoa): sem prefixo, a aba 🎞 Edição (editor de vídeo); com img_, a aba 🖼 Imagens (artes estilo Canva: posts, stories, cartazes). O Studio precisa estar aberto, com o 🤖 IA ligado. Comece por ver_projeto (ou img_ver); tempos em segundos; cada mudança pode ser desfeita (desfazer / img_desfazer ou Ctrl+Z). Confira com ver_tela / img_tela antes de gerar_video / img_salvar. O Studio pode ter várias contas (ex.: Paróquia, MiguelAngelus, Studio Martins): ver_projeto e img_ver dizem em qual conta a janela está; se não for a que a pessoa pediu, avise e peça para ela trocar no 👤 do alto.";
 
         // 🧩 extensão para o app Claude (.mcpb = zip com manifest.json): o repassador em Node (o app Claude traz o Node para extensões)
         public static string GerarExtensao(string pastaDestino)
@@ -186,6 +186,8 @@ namespace MiguelAngelusStudio
                     {
                         Registro.Info("🤖 IA: " + nome);
                         resp = await executar(nome, j["args"]?.DeepClone() ?? new JsonObject());
+                        // (1.0.6) 👤 diz em qual conta do Studio a IA está mexendo
+                        if ((nome == "ver_projeto" || nome == "img_ver") && resp is JsonObject ro && ro["erro"] == null) ro["conta"] = Program.ContaNome;
                     }
                 }
             }

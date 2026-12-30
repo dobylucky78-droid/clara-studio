@@ -78,15 +78,27 @@
         <label class="dica" title="Coleção de bonequinhos: escolhida uma, os Bonequinhos e o 3-D só mostram os dela (um personagem pode estar em várias)" style="margin-left:10px">📚 <select id="colecaoSel"><option value="">Todos os bonequinhos</option></select></label>
 
       </span>
-      <button class="navb" data-aba="tirinhas" title="Tirinhas do santo do dia com os bonequinhos: desenha sozinho, você aprova com um clique e o Clara Press põe no site">📰 Tirinhas</button>
-      <button class="navb" data-aba="paroquia" title="Compartilhar personagens, cenários, artes e cortes com a Pascom pela nuvem da paróquia (Google Drive)">☁ Paróquia</button>
+      <button class="navb" data-so-principal data-aba="tirinhas" title="Tirinhas do santo do dia com os bonequinhos: desenha sozinho, você aprova com um clique e o Clara Press põe no site">📰 Tirinhas</button>
+      <button class="navb" data-so-principal data-aba="paroquia" title="Compartilhar personagens, cenários, artes e cortes com a Pascom pela nuvem da paróquia (Google Drive)">☁ Paróquia</button>
     </nav>
     <span class="dir">
+      <button id="btnConta" class="peq" title="Contas do Clara Studio: cada uma com os seus projetos, artes, Pasta do Studio e brasão (personagens, cenários e componentes são em comum)">👤 <span id="contaNome">Paróquia</span> ▾</button>
       <button id="btnComponentes" class="peq" title="O que o Clara Studio baixa só quando você quiser: FFmpeg, detector de rostos, Python, o Miguel e os cenários">📦 Componentes</button>
       <button id="btnPastaTrabalho" class="peq" title="Abre a pasta onde ficam os vídeos preparados e os cortes">📁 Pasta do Studio</button>
       <button id="btnBrasao" class="peq" title="Imagem que vai no canto dos cortes (de preferência PNG com fundo transparente)">🛡 Brasão…</button>
       <button id="btnIA" class="peq" title="Conector de IA: deixa uma IA (o Claude, por exemplo) editar na aba 🎞 Edição">🤖 IA</button>
     </span>
+    <dialog id="dlgContas" class="dlg-ia">
+      <h3 style="margin-top:0">👤 Contas do Clara Studio</h3>
+      <p class="dica">Cada conta tem os <b>seus</b> projetos da 🎞 Edição, artes da 🖼 Imagens, 📁 Pasta do Studio e 🛡 brasão — assim a paróquia, a série e o estúdio não se misturam. Bonequinhos, cenários, vozes e 📦 componentes são <b>em comum</b> (baixa uma vez só). ☁ Paróquia, 📰 Tirinhas e 🧸 Infantil ficam só na conta principal.</p>
+      <div id="contasLista" class="contas-lista"></div>
+      <p class="dica" id="contasErro" style="color:#f0a050" hidden></p>
+      <div class="linha" style="gap:8px;margin-top:10px">
+        <input id="contaNova" placeholder="Nome da conta nova (ex.: MiguelAngelus)" maxlength="40" style="flex:1">
+        <button id="contaCriar" class="peq">➕ Criar e abrir</button>
+      </div>
+      <div class="linha" style="justify-content:flex-end;margin-top:12px"><button id="contasFechar" class="peq">Fechar</button></div>
+    </dialog>
     <dialog id="dlgIA" class="dlg-ia">
       <h3 style="margin-top:0">🤖 Assistente de IA na Edição</h3>
       <p class="dica">Com isto ligado, uma IA no seu computador (o app <b>Claude</b>, ou outra que use o padrão <b>MCP</b>) pode mexer na aba 🎞 Edição: cortar, legendar, ajustar o som, pôr transições e gerar o vídeo. Tudo aparece na tela na hora e sai com <b>Ctrl+Z</b>.</p>

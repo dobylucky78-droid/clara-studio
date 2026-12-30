@@ -435,3 +435,10 @@ section[data-aba="paroquia"]{padding:16px;max-width:1100px;margin:0 auto;display
 .ti-q-linha{display:grid;grid-template-columns:1.3fr 1fr 1.3fr 1fr;gap:8px}
 .ti-ver{max-width:96vw;max-height:96vh;background:var(--pn);border:1px solid var(--bd);border-radius:14px;color:var(--tx)}
 .ti-ver img{display:block;max-height:84vh;max-width:90vw}
+/* (1.0.6) 👤 contas */
+body.outra-conta [data-so-principal],body.outra-conta [data-infantil]{display:none!important}
+.contas-lista{display:flex;flex-direction:column;gap:6px;margin:10px 0}
+.conta-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid #4a3d73;border-radius:10px}
+.conta-item.atual{border-color:var(--dourado,#d9b45a);background:rgba(217,180,90,.08)}
+.conta-item b{flex:1}
+.conta-item .dica{margin:0}

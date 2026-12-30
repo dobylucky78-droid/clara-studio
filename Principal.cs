@@ -35,7 +35,7 @@ namespace MiguelAngelusStudio
 
         public Principal()
         {
-            Text = "Clara Studio " + Program.Versao;
+            Text = "Clara Studio " + Program.Versao + (Program.ContaPrincipal ? "" : " — " + Program.ContaNome);
             BackColor = Color.FromArgb(18, 14, 28);
             try { Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath); } catch { }
             ClientSize = new Size(1440, 900);
@@ -57,7 +57,8 @@ namespace MiguelAngelusStudio
             try
             {
                 Directory.CreateDirectory(PastaVideos);
-                var env = await CoreWebView2Environment.CreateAsync(null, Path.Combine(Program.PastaDados, "WebView2"));
+                // (1.0.6) 👤 cada conta com o seu "navegador" (a última arte/projeto aberto não passa de uma conta para outra)
+                var env = await CoreWebView2Environment.CreateAsync(null, Path.Combine(Program.PastaConta, "WebView2"));
                 await web.EnsureCoreWebView2Async(env);
                 var cw = web.CoreWebView2;
                 cw.Settings.AreDefaultContextMenusEnabled = false;
@@ -268,8 +269,34 @@ namespace MiguelAngelusStudio
         void EnviarInicio() => Enviar(new
         {
             tipo = "inicio", versao = Program.Versao, pasta = PastaVideos, brasao = File.Exists(Cfg.Brasao) ? Path.GetFileName(Cfg.Brasao) : "",
-            transcreverSozinho = Cfg.TranscreverSozinho, temModelo = Cortes.TemModelo
+            transcreverSozinho = Cfg.TranscreverSozinho, temModelo = Cortes.TemModelo,
+            conta = DadosContas()
         });
+        // (1.0.6) 👤 a conta aberta e a lista (para o seletor no alto e a janela Contas)
+        static object DadosContas() => new
+        {
+            id = Program.ContaId, nome = Program.ContaNome, principal = Program.ContaPrincipal,
+            lista = Contas.Lista().Select(c => new { id = c.Id, nome = c.Nome, principal = c.Id == Program.IdPrincipal, atual = c.Id == Program.ContaId, aberta = c.Id != Program.ContaId && Contas.Aberta(c.Id) })
+        };
+        // as abas e ações que usam a nuvem da paróquia: só na conta principal
+        static bool SoDaPrincipal(string tipo) => tipo != null && (tipo.StartsWith("par") || tipo.StartsWith("ti") || tipo == "bqInfantil" || tipo == "bqInfantilEstados");
+        // abre o Studio de outra conta e fecha esta janela
+        void AbrirConta(string id)
+        {
+            if (id == Program.ContaId) return;
+            if (!Contas.Lista().Any(c => c.Id == id)) throw new AvisoConta("conta não encontrada");
+            if (Vertical.Rodando || Cortes.Rodando || Bonequinhos.Rodando || Edicao.Rodando || CriarPersonagem.Ocupado || VozPersonagem.Ocupado)
+                throw new AvisoConta("o Studio ainda está trabalhando nesta conta (vídeo, corte, voz ou personagem): espere terminar para trocar");
+            Config.GuardarUltimaConta(id);
+            if (!Contas.Aberta(id))
+            {
+                var psi = new System.Diagnostics.ProcessStartInfo(Application.ExecutablePath) { UseShellExecute = false };
+                psi.ArgumentList.Add("--conta"); psi.ArgumentList.Add(id);
+                System.Diagnostics.Process.Start(psi);
+            }
+            Registro.Info("👤 trocou para a conta " + Contas.NomeDe(id));
+            BeginInvoke(new Action(Close));
+        }
 
         // 🎞 Edição
         static object EdInfo(Edicao.Midia m) => new { id = m.Id, nome = m.Nome, tipo = m.Tipo, dur = m.Dur, w = m.W, h = m.H, temAudio = m.TemAudio, proxy = m.Proxy, miniatura = m.Miniatura, picos = m.Picos, estado = m.Estado, existe = File.Exists(m.Caminho) };
@@ -437,8 +464,35 @@ namespace MiguelAngelusStudio
             int Num(string k, int padrao) => m.TryGetProperty(k, out var v) && v.ValueKind == JsonValueKind.Number ? (int)Math.Round(v.GetDouble()) : padrao;
             double D(string k, double padrao) => m.TryGetProperty(k, out var v) && v.ValueKind == JsonValueKind.Number ? v.GetDouble() : padrao;
             bool Sim(string k) => m.TryGetProperty(k, out var v) && v.ValueKind == JsonValueKind.True;
+            if (!Program.ContaPrincipal && SoDaPrincipal(Txt("tipo")))
+            {
+                // as abas ☁ Paróquia e 📰 Tirinhas nem aparecem; o 🧸 responde com o motivo
+                if (Txt("tipo") == "bqInfantil") Enviar(new { tipo = "bqInfantilFeito", erro = "a área Infantil do site é da nuvem da paróquia: só na conta " + Contas.NomeDe(Program.IdPrincipal) });
+                return;
+            }
             switch (Txt("tipo"))
             {
+                // ---------- (1.0.6) 👤 contas ----------
+                case "contas": Enviar(new { tipo = "contas", conta = DadosContas() }); break;
+                case "contaCriar":
+                case "contaRenomear":
+                case "contaTirar":
+                case "contaAbrir":
+                    {
+                        var t = Txt("tipo");
+                        try
+                        {
+                            if (t == "contaCriar") { var c = Contas.Criar(Txt("nome")); if (Sim("abrir")) { AbrirConta(c.Id); break; } }
+                            else if (t == "contaRenomear") { Contas.Renomear(Txt("id"), Txt("nome")); if (Txt("id") == Program.ContaId) Text = "Clara Studio " + Program.Versao + (Program.ContaPrincipal ? "" : " — " + Program.ContaNome); }
+                            else if (t == "contaTirar") Contas.Tirar(Txt("id"));
+                            else { AbrirConta(Txt("id")); break; }
+                            Enviar(new { tipo = "contas", conta = DadosContas() });
+                        }
+                        catch (AvisoConta ex) { Enviar(new { tipo = "contas", conta = DadosContas(), erro = ex.Message }); }
+                        catch (Exception ex) { Registro.Erro("contas", ex); Enviar(new { tipo = "contas", conta = DadosContas(), erro = ex.Message }); }
+                        break;
+                    }
+
                 case "pronto":
                     try { if (Cfg.PermitirIA) LigarIA(); } catch (Exception ex) { Registro.Erro("conector de IA", ex); }
                     Enviar(new { tipo = "iaEstado", ligado = ConectorIA.Ligado, exe = Application.ExecutablePath, dados = Program.PastaDados });
@@ -1231,7 +1285,7 @@ namespace MiguelAngelusStudio
                         if (od.ShowDialog(this) != DialogResult.OK) break;
                         try
                         {
-                            var dest = Path.Combine(Program.PastaDados, "brasao" + Path.GetExtension(od.FileName).ToLowerInvariant());
+                            var dest = Path.Combine(Program.PastaConta, "brasao" + Path.GetExtension(od.FileName).ToLowerInvariant());   // (1.0.6) 👤 cada conta com o seu
                             File.Copy(od.FileName, dest, true); Cfg.Brasao = dest; Config.Salvar();
                         }
                         catch (Exception ex) { Registro.Erro("brasão", ex); }

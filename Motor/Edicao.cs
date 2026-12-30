@@ -27,7 +27,7 @@ namespace MiguelAngelusStudio
 {
     static class Edicao
     {
-        public static string Pasta => Path.Combine(Program.PastaDados, "edicao");
+        public static string Pasta => Path.Combine(Program.PastaConta, "edicao")   /* (1.0.6) 👤 de cada conta */;
         public static string PastaProxies => Path.Combine(Pasta, "proxies");
         public static string PastaProjetos => Path.Combine(Pasta, "projetos");
         static string ArqMidias => Path.Combine(Pasta, "midias.json");

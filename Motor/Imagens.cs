@@ -12,7 +12,7 @@ namespace MiguelAngelusStudio
 {
     static class Imagens
     {
-        public static string Pasta => Path.Combine(Program.PastaDados, "imagens");
+        public static string Pasta => Path.Combine(Program.PastaConta, "imagens")   /* (1.0.6) 👤 de cada conta */;
         public static string PastaFotos => Path.Combine(Pasta, "fotos");
         public static string PastaProjetos => Path.Combine(Pasta, "projetos");
         public static readonly string[] Ext = { ".png", ".jpg", ".jpeg", ".webp", ".bmp", ".gif" };
