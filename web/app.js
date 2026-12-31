@@ -59,6 +59,10 @@ const mostrarConta = c => {
   CONTA = c;
   $('#contaNome').textContent = c.nome;
   document.body.classList.toggle('outra-conta', !c.principal);
+  // (1.0.7) ☁ em todas as contas: na principal é a nuvem da paróquia; nas outras, o Google Drive da própria conta
+  $('#navNuvem').textContent = c.principal ? '☁ Paróquia' : '☁ Nuvem';
+  $('#navNuvem').title = c.principal ? 'Compartilhar personagens, cenários, artes e cortes com a Pascom pela nuvem da paróquia (Google Drive)'
+    : `Levar personagens, cenários, artes e cortes de ${c.nome} de um computador para outro pelo Google Drive da própria conta`;
   // numa conta que não é a principal, se estava numa aba da paróquia, volta para 🖼 Imagens
   if (!c.principal && $$('header nav [data-so-principal].sel').length) $('header nav [data-aba="imagens"]').click();
   $('#contasLista').innerHTML = (c.lista || []).map(x => `<div class="conta-item${x.atual ? ' atual' : ''}">

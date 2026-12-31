@@ -79,7 +79,7 @@
 
       </span>
       <button class="navb" data-so-principal data-aba="tirinhas" title="Tirinhas do santo do dia com os bonequinhos: desenha sozinho, você aprova com um clique e o Clara Press põe no site">📰 Tirinhas</button>
-      <button class="navb" data-so-principal data-aba="paroquia" title="Compartilhar personagens, cenários, artes e cortes com a Pascom pela nuvem da paróquia (Google Drive)">☁ Paróquia</button>
+      <button class="navb" data-aba="paroquia" id="navNuvem" title="Compartilhar personagens, cenários, artes e cortes com a Pascom pela nuvem da paróquia (Google Drive)">☁ Paróquia</button>
     </nav>
     <span class="dir">
       <button id="btnConta" class="peq" title="Contas do Clara Studio: cada uma com os seus projetos, artes, Pasta do Studio e brasão (personagens, cenários e componentes são em comum)">👤 <span id="contaNome">Paróquia</span> ▾</button>
@@ -90,7 +90,7 @@
     </span>
     <dialog id="dlgContas" class="dlg-ia">
       <h3 style="margin-top:0">👤 Contas do Clara Studio</h3>
-      <p class="dica">Cada conta tem os <b>seus</b> projetos da 🎞 Edição, artes da 🖼 Imagens, 📁 Pasta do Studio e 🛡 brasão — assim a paróquia, a série e o estúdio não se misturam. Bonequinhos, cenários, vozes e 📦 componentes são <b>em comum</b> (baixa uma vez só). ☁ Paróquia, 📰 Tirinhas e 🧸 Infantil ficam só na conta principal.</p>
+      <p class="dica">Cada conta tem os <b>seus</b> projetos da 🎞 Edição, artes da 🖼 Imagens, 📁 Pasta do Studio e 🛡 brasão — assim a paróquia, a série e o estúdio não se misturam. Bonequinhos, cenários, vozes e 📦 componentes são <b>em comum</b> (baixa uma vez só). 📰 Tirinhas e 🧸 Infantil ficam só na conta principal; o ☁ de cada conta usa o <b>Google Drive da própria conta</b> (nunca a nuvem da paróquia).</p>
       <div id="contasLista" class="contas-lista"></div>
       <p class="dica" id="contasErro" style="color:#f0a050" hidden></p>
       <div class="linha" style="gap:8px;margin-top:10px">
@@ -159,8 +159,8 @@
     </section>
     <section data-aba="paroquia" hidden>
       <div class="pn par-topo">
-        <div class="rot">☁ Nuvem da paróquia <span id="parConta" class="dica"></span></div>
-        <p class="dica" style="margin:0 0 10px">Personagens, cenários, artes, cortes e imagens prontas passam de um computador da Pascom para outro pela <b>conta Google da paróquia</b> (pasta <i>MiguelAngelus › Studio</i> no Google Drive). Nada vai sozinho: você escolhe o que mandar e o que baixar. Ao baixar, o que havia aqui vai para a Lixeira.</p>
+        <div class="rot"><span id="parTitulo">☁ Nuvem da paróquia</span> <span id="parConta" class="dica"></span></div>
+        <p class="dica" id="parExplica" style="margin:0 0 10px">Personagens, cenários, artes, cortes e imagens prontas passam de um computador da Pascom para outro pela <b>conta Google da paróquia</b> (pasta <i>MiguelAngelus › Studio</i> no Google Drive). Nada vai sozinho: você escolhe o que mandar e o que baixar. Ao baixar, o que havia aqui vai para a Lixeira.</p>
         <div class="linha">
           <button id="parConectar" class="prim">🔑 Entrar com a conta da paróquia</button>
           <button id="parArquivo" title="O arquivo JSON do ID do cliente (Google Cloud), o mesmo do MiguelAngelus">📄 Escolher o arquivo do Google Cloud…</button>

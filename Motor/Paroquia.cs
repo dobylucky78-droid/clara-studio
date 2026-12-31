@@ -11,6 +11,11 @@
 //   Studio/Cenarios/<id>.zip       Studio/Artes/<nome>.zip (projeto + fotos usadas)
 //   Studio/Cortes/<arquivo>.mp4    Studio/Imagens/<arquivo>.png|jpg (artes prontas)
 // Ao baixar, o que já existia aqui vai para a Lixeira (nada é apagado de vez). "Tirar da nuvem" manda para a lixeira do Drive.
+//
+// (1.0.7, pedido de 30/12/2026) ☁ um Drive para cada conta: numa conta que não é a principal (MiguelAngelus, Studio Martins…)
+// a mesma aba vira "☁ Nuvem" e usa o Google Drive DA CONTA (pasta "Clara Studio"), com acesso próprio guardado à parte
+// (Cofre "google-<conta>") e o ID do cliente da mesma conta no Clara Mídias, ou o arquivo do Google Cloud. Ela NUNCA usa
+// a nuvem da paróquia nem o acesso da Secretaria/MiguelAngelus/Cast. 📰 Tirinhas e 🧸 Infantil continuam só na principal.
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -51,7 +56,12 @@ namespace MiguelAngelusStudio
         static readonly string[] ExtImagem = { ".png", ".jpg", ".jpeg" };
 
         static string PastaTmp => Path.Combine(Program.PastaDados, "paroquia-tmp");
-        static string ArqEstado => Path.Combine(Program.PastaDados, "paroquia.json");
+        static string ArqEstado => Path.Combine(Program.PastaConta, "paroquia.json");   // (1.0.7) por conta (na principal, o mesmo de sempre)
+        static bool Principal => Program.ContaPrincipal;
+        static string ChaveCofre => Principal ? "google" : "google-" + Program.ContaId;
+        public static string NomeNuvem => Principal ? "nuvem da paróquia" : "Google Drive da conta " + Program.ContaNome;
+        public static string ANuvem => (Principal ? "a " : "o ") + NomeNuvem;      // "ligado à/ao", "para a/o"
+        static string DaNuvem => (Principal ? "da " : "do ") + NomeNuvem;
         static string PastaCortes => Path.Combine(Config.Atual.PastaTrabalho, "Cortes");
         static string PastaProntas => Path.Combine(Config.Atual.PastaTrabalho, "Imagens");
 
@@ -82,8 +92,36 @@ namespace MiguelAngelusStudio
 
         static Cred Propria()
         {
-            try { var t = Cofre.Ler("google"); return string.IsNullOrEmpty(t) ? null : DeDic("Clara Studio", JsonSerializer.Deserialize<Dictionary<string, string>>(t)); }
+            try { var t = Cofre.Ler(ChaveCofre); return string.IsNullOrEmpty(t) ? null : DeDic("Clara Studio", JsonSerializer.Deserialize<Dictionary<string, string>>(t)); }
             catch { return null; }
+        }
+        // (1.0.7) o ID do cliente que a conta de mesmo nome já usa no Clara Mídias deste computador (o projeto do Google Cloud da conta)
+        public static string ClienteDoMidias;
+        static (string id, string seg)? DoMidias()
+        {
+            ClienteDoMidias = null;
+            try
+            {
+                var bas = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "ClaraMidias");
+                var arqContas = Path.Combine(bas, "contas.json");
+                if (!File.Exists(arqContas)) return null;
+                static string N(string s) => string.Concat((s ?? "").Normalize(NormalizationForm.FormD).Where(c => System.Globalization.CharUnicodeInfo.GetUnicodeCategory(c) != System.Globalization.UnicodeCategory.NonSpacingMark && !char.IsWhiteSpace(c))).ToLowerInvariant();
+                foreach (var c in JsonNode.Parse(File.ReadAllText(arqContas))?.AsArray() ?? new JsonArray())
+                {
+                    var id = (string)c?["id"] ?? ""; var nome = (string)c?["nome"] ?? "";
+                    if (id == "principal" || id.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 || id.Contains("..")) continue;
+                    if (id != Program.ContaId && N(nome) != N(Program.ContaNome)) continue;
+                    var dat = Path.Combine(bas, "contas", id, "youtube.dat");
+                    if (!File.Exists(dat)) continue;
+                    var d = JsonSerializer.Deserialize<Dictionary<string, string>>(ProtectedData.Unprotect(File.ReadAllBytes(dat), Encoding.UTF8.GetBytes("ClaraMidias-YouTube"), DataProtectionScope.CurrentUser));
+                    var cli = d?.GetValueOrDefault("cliente") ?? "";
+                    if (!cli.EndsWith(".apps.googleusercontent.com")) continue;
+                    ClienteDoMidias = nome;
+                    return (cli, d.GetValueOrDefault("segredo") ?? "");
+                }
+            }
+            catch { }
+            return null;
         }
         // os outros programas da série neste computador (mesmo usuário do Windows)
         static IEnumerable<Cred> DosOutros()
@@ -104,19 +142,21 @@ namespace MiguelAngelusStudio
             catch { }
             if (cast != null) yield return cast;
         }
-        static Cred Credencial() => Teste != null ? new Cred("Drive de teste", "teste.apps.googleusercontent.com", "", "teste") : Propria() ?? DosOutros().FirstOrDefault();
+        // (1.0.7) só a principal pode usar o acesso dos outros programas (é a nuvem da paróquia)
+        static Cred Credencial() => Teste != null ? new Cred("Drive de teste", "teste.apps.googleusercontent.com", "", "teste") : Propria() ?? (Principal ? DosOutros().FirstOrDefault() : null);
 
         public static bool Conectado => Credencial() != null;
         public static string Fonte => Credencial()?.Fonte;
         public static string Conta
         {
-            get { try { var t = Cofre.Ler("google"); return t == null ? "" : JsonSerializer.Deserialize<Dictionary<string, string>>(t).GetValueOrDefault("conta") ?? ""; } catch { return ""; } }
+            get { try { var t = Cofre.Ler(ChaveCofre); return t == null ? "" : JsonSerializer.Deserialize<Dictionary<string, string>>(t).GetValueOrDefault("conta") ?? ""; } catch { return ""; } }
         }
         static (string id, string seg)? ClienteDisponivel()
         {
             if (clienteEscolhido != null) return clienteEscolhido;
-            var c = Propria() ?? DosOutros().FirstOrDefault();
-            return c == null ? null : (c.Cliente, c.Segredo);
+            var c = Propria() ?? (Principal ? DosOutros().FirstOrDefault() : null);
+            if (c != null) return (c.Cliente, c.Segredo);
+            return Principal ? null : DoMidias();
         }
         public static bool TemCliente => ClienteDisponivel() != null;
 
@@ -135,7 +175,7 @@ namespace MiguelAngelusStudio
         // login próprio do Studio (computadores da Pascom sem a Secretaria, o MiguelAngelus ou o Cast)
         public static async Task Conectar()
         {
-            var cl = ClienteDisponivel() ?? throw new Exception("escolha primeiro o arquivo JSON do Google Cloud (o mesmo ID do cliente do MiguelAngelus)");
+            var cl = ClienteDisponivel() ?? throw new Exception(Principal ? "escolha primeiro o arquivo JSON do Google Cloud (o mesmo ID do cliente do MiguelAngelus)" : "escolha primeiro o arquivo JSON do Google Cloud desta conta (o mesmo ID do cliente que ela usa no Clara Mídias)");
             var cancelar = new CancellationTokenSource();
             Interlocked.Exchange(ref loginPendente, cancelar)?.Cancel();
             var ouvinte = new TcpListener(IPAddress.Loopback, 0); ouvinte.Start();
@@ -149,7 +189,7 @@ namespace MiguelAngelusStudio
                           "&client_id=" + Uri.EscapeDataString(cl.id) + "&redirect_uri=" + Uri.EscapeDataString(retorno) +
                           "&scope=" + Uri.EscapeDataString(Escopo + " email") + "&code_challenge=" + desafio + "&code_challenge_method=S256&state=" + estado;
                 Process.Start(new ProcessStartInfo(url) { UseShellExecute = true });
-                var volta = await RetornoGoogle.Esperar(ouvinte, estado, RetornoGoogle.Pagina("&#10004; Clara Studio ligado &agrave; nuvem da par&oacute;quia.", "Pode fechar esta aba e voltar ao programa."), cancelar.Token);
+                var volta = await RetornoGoogle.Esperar(ouvinte, estado, RetornoGoogle.Pagina(Principal ? "&#10004; Clara Studio ligado &agrave; nuvem da par&oacute;quia." : "&#10004; Clara Studio ligado ao Google Drive desta conta.", "Pode fechar esta aba e voltar ao programa."), cancelar.Token);
                 if (volta == null) throw new Exception(RetornoGoogle.AvisoTempo);
                 if (volta.Codigo == null) throw new Exception("o Google recusou: " + volta.Erro);
                 var r = await http.PostAsync(UrlToken, new FormUrlEncodedContent(new Dictionary<string, string>
@@ -171,23 +211,23 @@ namespace MiguelAngelusStudio
                     conta = (string)JsonNode.Parse(await (await http.SendAsync(req)).Content.ReadAsStringAsync())?["email"] ?? "";
                 }
                 catch { }
-                Cofre.Gravar("google", JsonSerializer.Serialize(new Dictionary<string, string> { ["cliente"] = cl.id, ["segredo"] = cl.seg ?? "", ["refresh"] = refresh, ["conta"] = conta }));
+                Cofre.Gravar(ChaveCofre, JsonSerializer.Serialize(new Dictionary<string, string> { ["cliente"] = cl.id, ["segredo"] = cl.seg ?? "", ["refresh"] = refresh, ["conta"] = conta }));
                 accessToken = null; pastas.Clear();
-                Registro.Info("☁ paróquia: Studio ligado à nuvem" + (conta != "" ? " (" + conta + ")" : ""));
+                Registro.Info("☁ " + (Principal ? "paróquia: Studio ligado à nuvem" : "conta " + Program.ContaNome + ": Studio ligado ao Drive") + (conta != "" ? " (" + conta + ")" : ""));
             }
             finally { ouvinte.Stop(); Interlocked.CompareExchange(ref loginPendente, null, cancelar); }
         }
 
         public static void Desconectar()
         {
-            Cofre.Gravar("google", null);
+            Cofre.Gravar(ChaveCofre, null);
             accessToken = null; pastas.Clear();
-            Registro.Info("☁ paróquia: acesso próprio do Studio desligado");
+            Registro.Info("☁ " + (Principal ? "paróquia" : "conta " + Program.ContaNome) + ": acesso próprio do Studio desligado");
         }
 
         static async Task<string> Acesso()
         {
-            var c = Credencial() ?? throw new Exception("este computador não está ligado à nuvem da paróquia (☁ Paróquia › Conectar)");
+            var c = Credencial() ?? throw new Exception(Principal ? "este computador não está ligado à nuvem da paróquia (☁ Paróquia › Conectar)" : "esta conta ainda não está ligada ao Google Drive dela (☁ Nuvem › Entrar)");
             if (accessToken != null && tokenDe == c.Refresh && DateTime.UtcNow < expira) return accessToken;
             var r = await http.PostAsync(UrlToken, new FormUrlEncodedContent(new Dictionary<string, string>
             { ["client_id"] = c.Cliente, ["client_secret"] = c.Segredo, ["refresh_token"] = c.Refresh, ["grant_type"] = "refresh_token" }));
@@ -238,8 +278,8 @@ namespace MiguelAngelusStudio
             lock (pastas) if (pastas.TryGetValue(tipo, out var p)) return p;
             if (!pastas.TryGetValue("", out var studio))
             {
-                var raiz = await AcharOuCriar("MiguelAngelus", "root");             // a mesma dos outros programas
-                studio = await AcharOuCriar("Studio", raiz);
+                // a principal: a mesma pasta dos outros programas da paróquia; as outras contas: "Clara Studio" no Drive delas
+                studio = Principal ? await AcharOuCriar("Studio", await AcharOuCriar("MiguelAngelus", "root")) : await AcharOuCriar("Clara Studio", "root");
                 lock (pastas) pastas[""] = studio;
             }
             var id = await AcharOuCriar(NomePasta[tipo], studio);
@@ -411,6 +451,7 @@ namespace MiguelAngelusStudio
             {
                 tipo = "parLista", itens, lida = Lida?.ToString("dd/MM HH:mm") ?? "",
                 conectado = Conectado, fonte = Fonte, conta = Conta, propria = Propria() != null, temCliente = TemCliente,
+                principal = Principal, contaNome = Program.ContaNome, clienteDoMidias = !Principal && Propria() == null && clienteEscolhido == null && DoMidias() != null ? ClienteDoMidias : "",
                 ocupado = Ocupado, estado = Estado, porcento = Porcento,
             };
         }
@@ -452,7 +493,7 @@ namespace MiguelAngelusStudio
                 finally { if (temporario) try { File.Delete(arq); } catch { } }
             }
             await AtualizarLista();
-            return $"{feitos} {(feitos == 1 ? "item mandado" : "itens mandados")} para a nuvem da paróquia.";
+            return $"{feitos} {(feitos == 1 ? "item mandado" : "itens mandados")} para {ANuvem}.";
         }, fim);
 
         static string Curto(string s) { s ??= ""; while (Encoding.UTF8.GetByteCount(s) > 100) s = s[..^1]; return s; }
@@ -586,7 +627,7 @@ namespace MiguelAngelusStudio
                 }
                 finally { try { if (File.Exists(tmp)) File.Delete(tmp); } catch { } }
             }
-            return $"{feitos} {(feitos == 1 ? "item baixado" : "itens baixados")} da nuvem da paróquia.";
+            return $"{feitos} {(feitos == 1 ? "item baixado" : "itens baixados")} {DaNuvem}.";
         }, fim);
 
         static async Task Descer(Remoto re, string destino, string rotulo)
@@ -712,7 +753,7 @@ namespace MiguelAngelusStudio
             return n == 0 ? "Nada a tirar." : "Tirado da nuvem (fica na lixeira do Google Drive por 30 dias).";
         }, fim);
 
-        public static Task Ler(Action fim) => Trabalhar(async () => { Estado = "Lendo a nuvem da paróquia…"; await AtualizarLista(); return ""; }, fim);
+        public static Task Ler(Action fim) => Trabalhar(async () => { Estado = "Lendo " + ANuvem + "…"; await AtualizarLista(); return ""; }, fim);
 
         // ------------------------------------------------------------------ (23/12/2026) 🧸 Publicar no site (área Infantil)
         // O vídeo vai para "Studio/Infantil/<pedido>.mp4" e um pedido "<pedido>.json" (título, descrição, estado "pedido").

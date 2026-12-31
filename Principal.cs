@@ -279,7 +279,8 @@ namespace MiguelAngelusStudio
             lista = Contas.Lista().Select(c => new { id = c.Id, nome = c.Nome, principal = c.Id == Program.IdPrincipal, atual = c.Id == Program.ContaId, aberta = c.Id != Program.ContaId && Contas.Aberta(c.Id) })
         };
         // as abas e ações que usam a nuvem da paróquia: só na conta principal
-        static bool SoDaPrincipal(string tipo) => tipo != null && (tipo.StartsWith("par") || tipo.StartsWith("ti") || tipo == "bqInfantil" || tipo == "bqInfantilEstados");
+        // (1.0.7) o ☁ ("par…") vale em todas: nas outras contas ele usa o Google Drive da própria conta (Paroquia.cs)
+        static bool SoDaPrincipal(string tipo) => tipo != null && (tipo.StartsWith("ti") || tipo == "bqInfantil" || tipo == "bqInfantilEstados");
         // abre o Studio de outra conta e fecha esta janela
         void AbrirConta(string id)
         {
@@ -466,7 +467,7 @@ namespace MiguelAngelusStudio
             bool Sim(string k) => m.TryGetProperty(k, out var v) && v.ValueKind == JsonValueKind.True;
             if (!Program.ContaPrincipal && SoDaPrincipal(Txt("tipo")))
             {
-                // as abas ☁ Paróquia e 📰 Tirinhas nem aparecem; o 🧸 responde com o motivo
+                // a aba 📰 Tirinhas nem aparece; o 🧸 responde com o motivo
                 if (Txt("tipo") == "bqInfantil") Enviar(new { tipo = "bqInfantilFeito", erro = "a área Infantil do site é da nuvem da paróquia: só na conta " + Contas.NomeDe(Program.IdPrincipal) });
                 return;
             }
@@ -1415,10 +1416,10 @@ namespace MiguelAngelusStudio
                             try { Paroquia.DefinirCliente(File.ReadAllText(od.FileName)); }
                             catch (Exception ex) { Enviar(new { tipo = "parMsg", erro = ex.Message }); break; }
                         }
-                        Enviar(new { tipo = "parMsg", texto = "Termine a entrada na conta da paróquia no navegador…" });
+                        Enviar(new { tipo = "parMsg", texto = Program.ContaPrincipal ? "Termine a entrada na conta da paróquia no navegador…" : "Termine a entrada na conta Google de " + Program.ContaNome + " no navegador…" });
                         _ = System.Threading.Tasks.Task.Run(async () =>
                         {
-                            try { await Paroquia.Conectar(); Na(() => { Activate(); Enviar(new { tipo = "parMsg", texto = "Ligado à nuvem da paróquia." }); EnviarPar(); _ = Paroquia.Ler(() => Na(EnviarPar)); }); }
+                            try { await Paroquia.Conectar(); Na(() => { Activate(); Enviar(new { tipo = "parMsg", texto = "Ligado " + (Program.ContaPrincipal ? "à " : "ao ") + Paroquia.NomeNuvem + "." }); EnviarPar(); _ = Paroquia.Ler(() => Na(EnviarPar)); }); }
                             catch (Exception ex) { Na(() => Enviar(new { tipo = "parMsg", erro = ex.Message })); }
                         });
                         break;
